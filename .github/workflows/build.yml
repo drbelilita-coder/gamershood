@@ -11,6 +11,7 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -51,7 +52,7 @@ jobs:
         run: |
           function Ping { try { (Invoke-RestMethod http://127.0.0.1:8080/api/ping -TimeoutSec 3).version } catch { $null } }
           $setup = (Resolve-Path installer\Output\Gamershood-Setup.exe).Path
-          Start-Process $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/UPDATE=1' -Wait
+          $p = Start-Process $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/UPDATE=1' -PassThru; if (-not $p.WaitForExit(180000)) { throw 'installateur bloqué' }; Write-Host "installateur : code $($p.ExitCode)"
           $exe = "$env:LOCALAPPDATA\SallePS\app\Gamershood.exe"
           if (-not (Test-Path $exe)) { throw "Gamershood.exe absent" }
           $v = $null; for ($i=0; $i -lt 40 -and -not $v; $i++) { Start-Sleep 1; $v = Ping }
@@ -61,7 +62,7 @@ jobs:
           $html = Invoke-WebRequest http://127.0.0.1:8080/ -UseBasicParsing
           if ($html.StatusCode -ne 200 -or $html.Content.Length -lt 50000) { throw "page index.html absente" }
           # réinstallation par-dessus pendant que le logiciel tourne (comme une mise à jour)
-          Start-Process $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/UPDATE=1' -Wait
+          $p = Start-Process $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/UPDATE=1' -PassThru; if (-not $p.WaitForExit(180000)) { throw 'installateur bloqué' }; Write-Host "installateur : code $($p.ExitCode)"
           $v = $null; for ($i=0; $i -lt 40 -and -not $v; $i++) { Start-Sleep 1; $v = Ping }
           if (-not $v) { throw "le logiciel ne redémarre pas après mise à jour" }
           Write-Host "Mise à jour par-dessus OK : $v"
