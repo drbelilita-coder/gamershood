@@ -71,6 +71,8 @@ end;
 function AppAlive: Boolean;
 var
   H: Variant;
+  Code: Integer;
+  Txt: String;
 begin
   Result := False;
   try
@@ -78,7 +80,9 @@ begin
     H.SetTimeouts(1500, 1500, 1500, 1500);
     H.Open('GET', 'http://127.0.0.1:8080/api/ping', False);
     H.Send('');
-    Result := (H.Status = 200) and (Pos('salle-ps', H.ResponseText) > 0);
+    Code := H.Status;
+    Txt := H.ResponseText;
+    Result := (Code = 200) and (Pos('salle-ps', Txt) > 0);
   except
     Result := False;
   end;
