@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamershood</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+:root{--bg:#0f1117;--card:#1a1d27;--card2:#222634;--line:#2e3344;--txt:#eef0f6;--mut:#8b91a5;--blue:#3b82f6;--green:#22c55e;--orange:#f59e0b;--red:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;flex:1 0 auto;display:flex;align-items:center;gap:9px;direction:ltr;white-space:nowrap}
+.brand-logo{width:34px;height:34px;flex:none}
+.brand{font-family:'Montserrat','Segoe UI',system-ui,sans-serif;font-weight:900;font-style:italic;letter-spacing:.5px;padding:0 4px 0 1px;background:linear-gradient(90deg,#ff2e93,#00d4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;color:var(--mut)}
+.stat b{display:block;color:var(--txt);font-size:16px}
+button{font:inherit;border:0;border-radius:10px;padding:10px 12px;font-weight:600;cursor:pointer;color:#fff;background:var(--card2)}
+button:active{transform:scale(.97)}
+.b-green{background:var(--green);color:#06210f}.b-orange{background:var(--orange);color:#2b1a00}.b-red{background:var(--red)}.b-blue{background:var(--blue)}
+.b-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+main{padding:14px;max-width:1200px;margin:0 auto}
+.banner{border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.banner.err{background:rgba(239,68,68,.15);border:1px solid var(--red)}
+.banner.warn{background:rgba(245,158,11,.12);border:1px solid var(--orange)}
+.banner ul{margin:6px 0;padding-left:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.card.running{border-color:var(--green)}.card.paused{border-color:var(--orange)}.card.armed{border-color:var(--blue)}
+.armed .badge{background:rgba(59,130,246,.18);color:#93c5fd}
+.cons{font-size:12px;text-align:center;padding:5px;border-radius:8px;background:var(--card2);color:var(--mut)}
+.cons.game{color:#93c5fd}.cons.bad{color:var(--red);background:rgba(239,68,68,.12)}
+.disc{font-size:13px;margin-top:8px}.disc div{padding:6px 0;border-bottom:1px solid var(--line)}
+.card.over{border-color:var(--red);animation:blink 1s infinite}
+@keyframes blink{50%{box-shadow:0 0 0 4px rgba(239,68,68,.35)}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.name{font-weight:700;font-size:16px}
+.badge{font-size:11px;padding:3px 8px;border-radius:99px;background:var(--card2);color:var(--mut);font-weight:600;white-space:nowrap}
+.running .badge{background:rgba(34,197,94,.15);color:var(--green)}
+.paused .badge{background:rgba(245,158,11,.15);color:var(--orange)}
+.over .badge{background:rgba(239,68,68,.18);color:var(--red)}
+.time{font-variant-numeric:tabular-nums;font-size:38px;font-weight:800;letter-spacing:1px;text-align:center}
+.idle .time,.armed .time{color:var(--mut)}
+.money{text-align:center;font-size:20px;font-weight:700;color:var(--green)}
+.idle .money{color:var(--mut)}
+.sub{text-align:center;font-size:12px;color:var(--mut);min-height:16px}
+.plug{font-size:12px;text-align:center;padding:5px;border-radius:8px;background:var(--card2);color:var(--mut)}
+.plug.on{color:var(--green)}.plug.off{color:var(--mut)}.plug.bad{color:var(--red);background:rgba(239,68,68,.12)}
+.row{display:flex;gap:6px}.row>button{flex:1}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.quick button{padding:9px 4px;font-size:13px}
+.price-tag{font-size:11px;color:var(--mut);margin-bottom:6px}
+.due{border:1px solid #f59e0b;background:rgba(245,158,11,.12);border-radius:10px;padding:8px;margin-bottom:8px;font-size:13px}.due small{color:var(--mut)}.due button{width:100%;margin-top:6px}
+section.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:16px}
+section.panel h2{margin:0 0 10px;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.empty{color:var(--mut);font-size:13px;padding:8px 0}
+.jr{font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)}.jr .w{color:#93c5fd;font-weight:600}.jr.bad{color:var(--red)}.jr.auto .w{color:var(--mut)}
+td.warn{color:var(--red);font-weight:700}
+.secbox{border:1px solid var(--orange);border-radius:10px;padding:10px;margin-bottom:8px}
+.emp{display:grid;grid-template-columns:1fr 110px 40px;gap:6px;margin-bottom:6px}
+tr.cx td{color:var(--red)}
+.tag{font-size:11px;color:var(--orange)}
+.kpis{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.kpis .stat{flex:1;min-width:100px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
+.modal h3{margin:0 0 12px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;font:inherit;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px}
+.big{font-size:30px;font-weight:800;text-align:center;margin:6px 0;color:var(--green)}
+.line{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pc{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px}
+.pc .g{display:grid;grid-template-columns:1fr 90px;gap:6px}
+.pc .g2{display:grid;grid-template-columns:150px 1fr;gap:6px;margin-top:6px}
+.hint{font-size:11px;color:var(--mut);margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1><img class="brand-logo" alt="" src="data:image/png;base64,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"><span class="brand" data-ar="GAMERSHOOD">GAMERSHOOD</span></h1>
+  <div class="stat">En cours<b id="sActive">–</b></div>
+  <div class="stat">Encaissé aujourd'hui<b id="sToday">–</b></div>
+  <div class="stat" id="sCloud" style="display:none">À distance<b>–</b></div>
+  <button class="b-ghost" id="btnOp" style="display:none">👤 –</button>
+  <button class="b-ghost" id="btnSettings">⚙️ Réglages</button>
+  <button class="b-ghost" id="btnDiag">📋 Rapport de test</button>
+</header>
+<main>
+  <div id="conn"></div>
+  <div id="alerts"></div>
+  <div class="grid" id="grid"></div>
+  <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <h2>Historique des encaissements</h2>
+      <button class="b-ghost" id="btnReset">Clôturer la journée</button>
+    </div>
+    <div id="hist"></div>
+  </section>
+  <section class="panel">
+    <h2>Contrôle PS4 : jeu ouvert / payé / pauses</h2>
+    <div id="ctrl"></div>
+  </section>
+  <section class="panel">
+    <h2>Journal (qui a fait quoi)</h2>
+    <div id="jrn"></div>
+  </section>
+  <section class="panel">
+    <h2>Jours précédents</h2>
+    <div id="days"></div>
+  </section>
+</main>
+<div class="modal-bg" id="mbg"><div class="modal" id="modal"></div></div>
+
+<script>
+/* ===== Traduction FR / عربي (Salle PlayStation) =====
+   Les textes de l'appli sont écrits en français ; en mode arabe, chaque texte affiché
+   est traduit à la volée (mots exacts + phrases avec des valeurs). Les noms de postes,
+   de jeux et d'employés ne sont jamais traduits. */
+(function(){
+  var LANG='fr';
+  try{LANG=localStorage.getItem('salle_lang')||'fr';}catch(e){}
+  window.SALLE_LANG=LANG;
+
+  var AR={
+  /* --- en-tête, boutons --- */
+  'Salle PlayStation':'قاعة بلايستيشن','Salle – suivi':'القاعة – متابعة','Suivi de la salle':'متابعة القاعة',
+  'Salle PlayStation – Suivi à distance':'قاعة بلايستيشن – متابعة عن بعد',
+  'En cours':'قيد التشغيل',"Encaissé aujourd'hui":'المحصّل اليوم','À distance':'عن بعد','À la caisse':'في الصندوق',
+  'Réglages':'الإعدادات','Rapport de test':'تقرير الاختبار','Actualiser':'تحديث','Quitter':'خروج',
+  'Personne à la caisse':'لا أحد في الصندوق','personne':'لا أحد','envoyé':'تم الإرسال',"pas d'Internet":'لا يوجد إنترنت',
+  /* --- cartes des postes --- */
+  'Libre':'متاح','En jeu':'يلعب','En pause':'متوقف مؤقتاً','En attente du jeu':'في انتظار اللعبة','Attente jeu':'انتظار اللعبة',
+  'Temps fini !':'انتهى الوقت!','Temps fini':'انتهى الوقت','Temps fini · coupé':'انتهى الوقت · الشاشة مطفأة',
+  'Plus en jeu · à encaisser':'لم يعد يلعب · للتحصيل','À encaisser':'للتحصيل','Encaissement automatique après la fin du jeu (minutes, 0 = jamais)':'التحصيل التلقائي بعد نهاية اللعبة (دقائق، 0 = أبداً)','Si le jeu est fermé et que personne n\'a cliqué sur Encaisser, l\'appli encaisse toute seule le montant calculé, avec une alerte.':'إذا أُغلقت اللعبة ولم يضغط أحد على تحصيل، يحصّل البرنامج المبلغ المحسوب وحده، مع رسالة تنبيه.','Encaissé automatiquement':'تحصيل تلقائي','Fermé automatiquement':'أُغلق تلقائياً','🔒 Appareil non autorisé':'🔒 جهاز غير مسموح','Pour utiliser l\'appli sur cet appareil, l\'admin doit l\'autoriser une seule fois avec son code.':'لاستعمال البرنامج على هذا الجهاز، يجب أن يسمح به المدير مرة واحدة برمزه.','Nom de cet appareil':'اسم هذا الجهاز','Autoriser cet appareil':'السماح لهذا الجهاز','Le code admin n\'est pas encore choisi : fais-le d\'abord sur le PC de la salle (⚙️ Réglages).':'رمز المدير لم يُحدَّد بعد: حدّده أولاً على حاسوب القاعة (⚙️ الإعدادات).','📱 Appareils autorisés':'📱 الأجهزة المسموح بها','Seuls ces appareils (et le PC de la salle) peuvent ouvrir l\'appli. Un nouvel appareil doit entrer le code admin une fois.':'فقط هذه الأجهزة (وحاسوب القاعة) يمكنها فتح البرنامج. الجهاز الجديد يجب أن يُدخل رمز المدير مرة واحدة.','Retirer':'حذف','Aucun téléphone autorisé pour l\'instant.':'لا يوجد هاتف مسموح به حالياً.','Connecté sur cet appareil :':'المتصل على هذا الجهاز:','L\'admin est déconnecté tout seul après 10 min sans action. Après 5 codes faux, l\'appareil est bloqué 5 min et tu reçois une alerte.':'المدير يُفصل وحده بعد 10 دقائق بدون أي عملية. بعد 5 رموز خاطئة، يُقفل الجهاز 5 دقائق وتصلك رسالة تنبيه.','Appareil non autorisé.':'جهاز غير مسموح.','Donne un nom à cet appareil (ex : Téléphone de Zaki).':'أعطِ اسماً لهذا الجهاز (مثال: هاتف زكي).','Définis d\'abord le code admin sur le PC de la salle (⚙️ Réglages).':'حدّد أولاً رمز المدير على حاسوب القاعة (⚙️ الإعدادات).','Accès refusé : réservé au réseau de la salle.':'الدخول مرفوض: خاص بشبكة القاعة.','🔐 Journal sécurisé (impossible à effacer)':'🔐 السجل المحمي (لا يمكن حذفه)','Chaque encaissement, annulation, connexion et alerte est envoyé ici par le PC. Personne ne peut le modifier ni le supprimer, même sur le PC.':'كل تحصيل وإلغاء ودخول وتنبيه يرسله الحاسوب إلى هنا. لا أحد يستطيع تعديله أو حذفه، حتى من الحاسوب.','Le journal sécurisé apparaîtra dès que le PC aura la nouvelle version.':'السجل المحمي سيظهر عندما تُثبَّت النسخة الجديدة على الحاسوب.','Quelqu\'un a peut-être modifié les données.':'ربما قام أحد بتعديل البيانات.',
+  'Préparer':'تحضير','Démarrer':'تشغيل','le chrono part au lancement du jeu':'العداد يبدأ عند تشغيل اللعبة',"allume l'écran":'يشغّل الشاشة',
+  '30 min':'30 د','1 h':'1 س','2 h':'2 س','Pause':'إيقاف مؤقت','Reprendre':'استئناف','Encaisser':'تحصيل','Annuler':'إلغاء',
+  '+30 min':'+30 د','+1 h':'+1 س','Démarrer maintenant':'ابدأ الآن','Simuler : lancer / quitter un jeu':'محاكاة: تشغيل / إغلاق لعبة',
+  '(auto)':'(تلقائي)','auto':'تلقائي',
+  'Console : lecture…':'الجهاز: جارٍ القراءة…','Prise : lecture…':'المقبس: جارٍ القراءة…','Prise hors ligne':'المقبس غير متصل',
+  'Console introuvable':'الجهاز غير موجود','Console en mode repos':'الجهاز في وضع الراحة','PS5 en mode repos':'PS5 في وضع الراحة',
+  'Allumée · dans le menu':'يعمل · في القائمة','PS5 allumée (jeu non détectable)':'PS5 يعمل (لا يمكن كشف اللعبة)','auto désactivé':'التلقائي معطّل',
+  'Écran alimenté':'الشاشة تعمل','Écran coupé':'الشاشة مطفأة','en marche':'تعمل','en veille':'في وضع الاستعداد','(simulation)':'(محاكاة)',
+  /* --- messages des consoles et prises (envoyés par le PC) --- */
+  'Adresse IP à régler':'يجب ضبط عنوان IP','Console éteinte ou introuvable':'الجهاز مطفأ أو غير موجود',
+  'PS5 : chrono manuel (pas de prise de mesure)':'PS5: عداد يدوي (لا يوجد مقبس قياس)','Prise de mesure : lecture…':'مقبس القياس: جارٍ القراءة…',
+  'Prise de mesure injoignable':'مقبس القياس غير متصل','Adresse IP manquante':'عنوان IP ناقص','Jeu PS5':'لعبة PS5','Jeu de test (simulation)':'لعبة تجريبية (محاكاة)',
+  /* --- historique, tableaux --- */
+  'Historique des encaissements':'سجل التحصيلات','Clôturer la journée':'إغلاق اليوم',"Aucun encaissement pour l'instant.":'لا توجد تحصيلات حالياً.',
+  "Aucun encaissement aujourd'hui pour l'instant.":'لا توجد تحصيلات اليوم حالياً.',
+  'Encaissé':'المحصّل','Sessions':'الجلسات','Remises':'التخفيضات','Annulées':'الملغاة','Poste':'المنصة','Horaire':'التوقيت','Durée':'المدة',
+  'Montant':'المبلغ','Total encaissé':'مجموع المحصّل','Par poste':'حسب المنصة','Temps':'الوقت','Total':'المجموع','ANNULÉ':'ملغى',
+  "Aujourd'hui":'اليوم','Alertes':'التنبيهات','Alertes récentes':'آخر التنبيهات','OK, vu':'حسناً، تمت الرؤية',
+  'Contrôle PS4 : jeu ouvert / payé / pauses':'مراقبة PS4: لعب / مدفوع / توقفات','Contrôle PS4':'مراقبة PS4',
+  'Jeu ouvert':'وقت اللعب','Payé / en cours':'مدفوع / جارٍ','Payé':'مدفوع','Pauses':'التوقفات','Non compté':'غير محسوب',
+  "Règle l'adresse IP des PS4 pour activer ce contrôle.":'اضبط عنوان IP لأجهزة PS4 لتفعيل هذه المراقبة.',
+  'Contrôle pas encore actif (adresses IP des PS4 à régler sur le PC).':'المراقبة غير مفعلة بعد (يجب ضبط عناوين IP لأجهزة PS4 على الحاسوب).',
+  "« Jeu ouvert » = temps où la PS4 avait un jeu ouvert. « Pauses » = pauses demandées à la caisse pendant que le jeu restait ouvert (en orange si plus de 15 min dans la journée). « Non compté » = joué sans être payé ni mis en pause.":
+    '« وقت اللعب » = الوقت الذي كانت فيه لعبة مفتوحة على PS4. « التوقفات » = توقفات طُلبت من الصندوق واللعبة مفتوحة (باللون البرتقالي إذا تجاوزت 15 د في اليوم). « غير محسوب » = لعب بدون دفع وبدون توقف.',
+  'Journal (qui a fait quoi)':'السجل (من فعل ماذا)',"Rien pour l'instant.":'لا شيء حالياً.',
+  'Jours précédents':'الأيام السابقة','Jour':'اليوم','Écart caisse':'فرق الصندوق','détail':'التفاصيل',
+  'Chaque soir, « Clôturer la journée » range la journée ici.':'كل مساء، « إغلاق اليوم » يحفظ اليوم هنا.',
+  'Les journées clôturées apparaîtront ici.':'ستظهر الأيام المغلقة هنا.',
+  'Caisse : compté / attendu':'الصندوق: المعدود / المتوقع','Écart':'الفرق','Clôturé par':'أغلقه','Journal':'السجل',
+  /* --- fenêtres --- */
+  'Fermer':'إغلاق','Confirmer':'تأكيد','Oui':'نعم','Non':'لا','Info':'معلومة','OK':'حسناً','Valider':'تأكيد','Ouvrir':'فتح',
+  'Enregistrer':'حفظ','Clôturer':'إغلاق','Copier':'نسخ','Copié ✓':'تم النسخ ✓','Entrer':'دخول',
+  'Encaisser –':'تحصيل –','Début':'البداية','Temps joué':'وقت اللعب','Facturé':'المفوتر','Tarif':'السعر',
+  "Montant fixé par l'appli. Seul l'admin peut le changer.":'المبلغ يحدده التطبيق. المدير فقط يمكنه تغييره.',
+  'Montant encaissé (admin : modifiable)':'المبلغ المحصّل (المدير: قابل للتعديل)','Retour (reprendre)':'رجوع (استئناف)',
+  'Qui est à la caisse ?':'من في الصندوق؟','Actuellement :':'حالياً:','Nom':'الاسم','Code':'الرمز','Quitter la caisse':'مغادرة الصندوق',
+  'Fermeture de caisse':'إغلاق الصندوق',"Encaissé dans l'appli":'المحصّل في التطبيق','Argent compté dans la caisse':'المال المعدود في الصندوق',
+  "La journée sera rangée dans « Jours précédents » avec l'écart de caisse. Les postes en cours continuent.":'سيُحفظ اليوم في « الأيام السابقة » مع فرق الصندوق. المنصات الجارية تستمر.',
+  'Entre le montant compté.':'أدخل المبلغ المعدود.',
+  "Appuie sur « Copier », puis colle le texte dans la conversation avec Claude.":'اضغط « نسخ »، ثم الصق النص في المحادثة مع Claude.',
+  'Préparation (3 secondes)…':'جارٍ التحضير (3 ثوانٍ)…','Sélectionne le texte et copie-le à la main.':'حدد النص وانسخه يدوياً.',
+  "Réglages – réservé à l'admin":'الإعدادات – خاصة بالمدير','Code admin':'رمز المدير',
+  /* --- réglages --- */
+  'Sécurité – compte admin et comptes employés':'الأمان – حساب المدير وحسابات الموظفين',
+  "Nouveau code admin (vide = garder l'actuel)":'رمز مدير جديد (فارغ = الإبقاء على الحالي)',
+  "Tu es l'ADMIN : choisis ton code admin (au moins 4 chiffres). Toi seul pourras créer les comptes et changer les réglages.":'أنت المدير: اختر رمزك (4 أرقام على الأقل). أنت وحدك ستنشئ الحسابات وتغيّر الإعدادات.',
+  "Comptes employés (créés par l'admin) : nom et code personnel, au moins 4 chiffres":'حسابات الموظفين (ينشئها المدير): الاسم والرمز الشخصي، 4 أرقام على الأقل',
+  '+ Créer un compte employé':'+ إنشاء حساب موظف','Créer un compte employé':'إنشاء حساب موظف',
+  'Chaque employé entre son code en arrivant : chaque encaissement, pause ou annulation est noté à son nom.':'كل موظف يدخل رمزه عند وصوله: كل تحصيل أو توقف أو إلغاء يُسجَّل باسمه.',
+  'Tarif par défaut pour 15 min':'السعر الافتراضي لكل 15 د','Monnaie':'العملة','Arrondi du temps facturé':'تقريب الوقت المفوتر',
+  'À la minute près':'بالدقيقة','Par tranche de 5 min':'كل 5 د',"Par quart d'heure commencé":'كل ربع ساعة بدأت','Par demi-heure commencée':'كل نصف ساعة بدأت','Par heure commencée':'كل ساعة بدأت',
+  'Règle du dépassement':'قاعدة التجاوز','Si le joueur dépasse sa tranche de (au maximum, en minutes)':'إذا تجاوز اللاعب حصته بـ (كحد أقصى، بالدقائق)',
+  'Désactivé : chaque tranche commencée est payée en entier.':'معطّل: كل حصة بدأت تُدفع كاملة.',
+  "Délai avant de couper l'écran quand le temps payé est fini (minutes)":'المهلة قبل إطفاء الشاشة عند انتهاء الوقت المدفوع (دقائق)',
+  'Délai sans jeu avant pause automatique (secondes)':'المدة بدون لعب قبل التوقف التلقائي (ثوانٍ)',
+  'Alerte si une pause dure plus de (minutes) avec le jeu ouvert':'تنبيه إذا دام التوقف أكثر من (دقائق) واللعبة مفتوحة',
+  'PS5 avec prise de mesure : « en jeu » au-dessus de (watts)':'PS5 مع مقبس القياس: « يلعب » فوق (واط)',
+  '… pendant au moins (secondes) avant de démarrer le chrono':'… لمدة لا تقل عن (ثوانٍ) قبل بدء العداد',
+  "Menu PS5 ≈ 45 W, jeu PS5 ≈ 150 à 220 W. Regarde les watts affichés sur la carte du poste pour régler. Le délai évite qu'un pic court (téléchargement, mise à jour) lance le chrono ; le temps compte quand même depuis le début du jeu.":
+    'قائمة PS5 ≈ 45 واط، اللعب على PS5 ≈ 150 إلى 220 واط. انظر إلى الواط المعروض على بطاقة المنصة للضبط. المهلة تمنع ارتفاعاً قصيراً (تحميل، تحديث) من تشغيل العداد؛ والوقت يُحسب مع ذلك من بداية اللعب.',
+  'Seuil « écran en marche » (watts)':'حد « الشاشة تعمل » (واط)','Nombre de postes':'عدد المنصات',
+  'Postes : nom, prix pour 15 min (vide = tarif par défaut), console et prise':'المنصات: الاسم، السعر لكل 15 د (فارغ = السعر الافتراضي)، الجهاز والمقبس',
+  'Console : aucune':'الجهاز: لا شيء','PS4 / PS4 Pro':'PS4 / PS4 Pro','PS5':'PS5','Console simulée':'جهاز محاكاة',
+  'Chrono automatique quand un jeu est lancé (PS4)':'عداد تلقائي عند تشغيل لعبة (PS4)',
+  'Prise : aucune':'المقبس: لا شيء','Prise : mesurer la PS5 (chrono auto)':'المقبس: قياس PS5 (عداد تلقائي)',"Prise : couper l'écran":'المقبس: إطفاء الشاشة',
+  'Prise de mesure simulée':'مقبس قياس محاكاة',"Prise d'écran simulée":'مقبس شاشة محاكاة',
+  "PS5 : choisis « Prise : mesurer la PS5 » et mets l'adresse IP de la prise (visible dans l'appli Shelly). La prise ne coupera jamais la PS5. « Simulée » : pour essayer sans matériel.":
+    'PS5: اختر « المقبس: قياس PS5 » وأدخل عنوان IP للمقبس (يظهر في تطبيق Shelly). المقبس لن يطفئ PS5 أبداً. « محاكاة »: للتجربة بدون أجهزة.',
+  'Chercher les consoles sur le réseau':'البحث عن الأجهزة في الشبكة','Recherche en cours (3 s)…':'جارٍ البحث (3 ث)…',
+  "Aucune console trouvée. Vérifie qu'elles sont allumées et sur la même box que le PC.":'لم يُعثر على أي جهاز. تأكد أنها تعمل ومتصلة بنفس الراوتر مع الحاسوب.',
+  'Choisis d\'abord ton code admin (en haut, section Sécurité).':'اختر أولاً رمز المدير (في الأعلى، قسم الأمان).',
+  'allumée':'يعمل','repos':'راحة',
+  /* --- connexion / suivi à distance --- */
+  "Entre ton code d'accès personnel":'أدخل رمز الدخول الشخصي','Vérification…':'جارٍ التحقق…','Code incorrect.':'رمز غير صحيح.',
+  'Pas de connexion. Réessaie.':'لا يوجد اتصال. أعد المحاولة.','Code incorrect ou supprimé.':'رمز غير صحيح أو محذوف.',
+  'Pas de connexion Internet sur ce téléphone.':'لا يوجد إنترنت على هذا الهاتف.','Connexion à la salle…':'جارٍ الاتصال بالقاعة…',
+  "Le PC de la salle n'a encore rien envoyé. Vérifie que le programme tourne sur le PC et qu'il a Internet.":'حاسوب القاعة لم يرسل شيئاً بعد. تأكد أن البرنامج يعمل على الحاسوب وأنه متصل بالإنترنت.',
+  'Chargement…':'جارٍ التحميل…','Autoriser':'السماح','Autoriser la lecture':'السماح بالقراءة',
+  'Cette page a besoin de ton autorisation pour lire la base Supabase de la salle.':'هذه الصفحة تحتاج إذنك لقراءة قاعدة بيانات Supabase الخاصة بالقاعة.',
+  'Connexion au PC de la salle perdue. Vérifie que le programme tourne et que tu es sur le même Wi-Fi.':'انقطع الاتصال بحاسوب القاعة. تأكد أن البرنامج يعمل وأنك على نفس شبكة Wi-Fi.',
+  /* --- journal : actions et détails --- */
+  'Préparé':'تم التحضير','Démarré':'بدأ','Démarré maintenant':'بدأ الآن','Reprise':'استئناف','Temps ajouté':'وقت مضاف',
+  'Annulé':'ملغى','Démarrage automatique':'تشغيل تلقائي','Pause automatique':'توقف تلقائي','Reprise automatique':'استئناف تلقائي','Nouvelle partie':'لعبة جديدة',
+  'Alerte':'تنبيه','Prend la caisse':'يستلم الصندوق','Quitte la caisse':'يغادر الصندوق','Code refusé':'رمز مرفوض',
+  'Comptes / réglages modifiés':'تم تعديل الحسابات / الإعدادات','Réglages modifiés':'تم تعديل الإعدادات',
+  'Appli arrêtée':'توقف التطبيق','Appli démarrée':'تشغيل التطبيق','Caisse':'الصندوق','Appli':'التطبيق',
+  'Auto':'تلقائي','Admin':'المدير','Propriétaire':'المالك','Admin (PC)':'المدير (الحاسوب)','Moi (propriétaire)':'أنا (المالك)','Mon frère':'أخي',
+  'libre':'مفتوح','attente du jeu':'في انتظار اللعبة',"moins d'1 min":'أقل من دقيقة','avant le jeu':'قبل اللعب',
+  'jeu pendant une pause manuelle':'لعب أثناء توقف يدوي','jeu sur un poste libre':'لعب على منصة متاحة','partie terminée non encaissée':'لعبة انتهت ولم تُحصّل',
+  'temps payé fini':'انتهى الوقت المدفوع',
+  /* --- alertes fixes --- */
+  'Temps fini : écran coupé automatiquement.':'انتهى الوقت: أُطفئت الشاشة تلقائياً.',
+  "Écran allumé sans passer par l'appli : recoupé.":'شُغّلت الشاشة دون المرور بالتطبيق: أُطفئت مجدداً.',
+  'La prise de mesure était éteinte : rallumée.':'كان مقبس القياس مطفأ: أُعيد تشغيله.',
+  'Jeu détecté sur la PS5 (consommation électrique) sans passer par la caisse : chrono démarré automatiquement.':'اكتُشف لعب على PS5 (استهلاك الكهرباء) دون المرور بالصندوق: بدأ العداد تلقائياً.',
+  /* --- erreurs envoyées par le PC --- */
+  "Personne n'est connecté à la caisse. Appuie sur 👤 en haut et entre ton code.":'لا أحد مسجّل في الصندوق. اضغط على 👤 في الأعلى وأدخل رمزك.',
+  "Personne n'est connecté à la caisse.":'لا أحد مسجّل في الصندوق.',"Seul l'admin peut changer le montant.":'المدير فقط يمكنه تغيير المبلغ.',
+  'Action impossible dans cet état':'إجراء غير ممكن في هذه الحالة','Poste introuvable':'المنصة غير موجودة','Code admin incorrect.':'رمز المدير غير صحيح.',
+  'Le code admin doit avoir au moins 4 chiffres.':'يجب أن يتكون رمز المدير من 4 أرقام على الأقل.',
+  'Fermeture de la salle':'إغلاق القاعة',"Heure de fermeture (tous les chronos s'arrêtent, vide = désactivé)":'وقت الإغلاق (كل العدادات تتوقف، فارغ = معطّل)',
+  'Alerte si une session dure plus de (heures, 0 = désactivé)':'تنبيه إذا دامت الجلسة أكثر من (ساعات، 0 = معطّل)',
+  'Grille tarifaire':'جدول الأسعار','Mode de calcul':'طريقة الحساب','Par tranche (ex : chaque 15 min)':'حسب الحصة (مثلاً كل 15 د)',
+  'À la minute (prix exact)':'بالدقيقة (سعر دقيق)',"Durée d'une tranche (minutes)":'مدة الحصة (دقائق)',
+  '+ Ajouter un type de poste':'+ إضافة نوع منصة','Dépassement : si le joueur dépasse sa tranche de (minutes, 0 = désactivé)':'التجاوز: إذا تجاوز اللاعب حصته بـ (دقائق، 0 = معطّل)',
+  'Minimum facturé (minutes)':'الحد الأدنى المفوتر (دقائق)','Prix spéciaux par jeu (vide = prix normal du poste)':'أسعار خاصة حسب اللعبة (فارغ = السعر العادي للمنصة)',
+  '+ Ajouter un jeu':'+ إضافة لعبة',
+  'Le nom du jeu est comparé au nom affiché par la PS4 (ex : « eFootball » trouve « eFootball™ »). Les PS5 sans prise de mesure gardent le prix normal.':'يُقارن اسم اللعبة بالاسم الذي يعرضه PS4 (مثلاً « eFootball » يجد « eFootball™ »). أجهزة PS5 بدون مقبس قياس تحتفظ بالسعر العادي.',
+  'Type de chaque poste':'نوع كل منصة','Nom (ex : PS5)':'الاسم (مثلاً PS5)','prix':'السعر','Nom du jeu (ex : eFootball)':'اسم اللعبة (مثلاً eFootball)','normal':'عادي',
+  'Postes : nom, console et prise (le prix se règle dans la grille tarifaire)':'المنصات: الاسم، الجهاز والمقبس (السعر يُضبط في جدول الأسعار)',
+  'Tarifs':'الأسعار','Modifier les tarifs':'تعديل الأسعار','Calcul':'الحساب','À la minute':'بالدقيقة','Dépassement':'التجاوز','désactivé':'معطّل',
+  'Minimum facturé':'الحد الأدنى المفوتر','Type de poste':'نوع المنصة','Prix / min':'السعر / د','Postes':'المنصات','Jeu':'اللعبة',
+  'Tarifs modifiés':'تم تعديل الأسعار','sur le PC':'على الحاسوب','Envoi…':'جارٍ الإرسال…','Envoi impossible. Réessaie.':'تعذّر الإرسال. أعد المحاولة.',
+  'Ton code ne permet pas de modifier les tarifs.':'رمزك لا يسمح بتعديل الأسعار.','Grille tarifaire invalide.':'جدول أسعار غير صالح.',
+  'Il faut au moins un type de poste.':'يجب وجود نوع منصة واحد على الأقل.','Donne un nom à chaque type de poste.':'أعطِ اسماً لكل نوع منصة.',
+  'Nouveaux tarifs envoyés : en attente du PC de la salle (10 à 20 s).':'أُرسلت الأسعار الجديدة: في انتظار حاسوب القاعة (10 إلى 20 ث).',
+  'La grille tarifaire apparaîtra quand le PC aura la nouvelle version.':'سيظهر جدول الأسعار عندما يحصل الحاسوب على النسخة الجديدة.',
+  'Pour modifier les tarifs : page web de suivi (avec ton code) ou ⚙️ Réglages sur le PC.':'لتعديل الأسعار: صفحة المتابعة (برمزك) أو ⚙️ الإعدادات على الحاسوب.',
+  "Le PC de la salle n'a pas encore la nouvelle version : ces tarifs lui seront envoyés dès qu'elle sera installée.":'حاسوب القاعة لا يملك النسخة الجديدة بعد: ستُرسل إليه هذه الأسعار فور تثبيتها.',
+  'Propriétaire (Claude)':'المالك (Claude)','Caractère interdit dans un nom.':'حرف غير مسموح في الاسم.',
+  "Minutes offertes au début de chaque jeu (ex : choix des équipes) : le compteur d'argent commence après":'دقائق مجانية في بداية كل لعبة (مثلاً اختيار الفرق): عدّاد المال يبدأ بعدها',
+  'Minutes':'الدقائق','Minutes offertes':'دقائق مجانية','min':'د',
+  "Le nom est comparé au nom affiché par la PS4, sans tenir compte des majuscules ni des signes (ex : « call of duty black ops 4 » trouve « Call of Duty®: Black Ops 4 »). Le chrono affiche tout le temps joué ; seules les minutes offertes ne sont pas payées. Ne marche que pour les jeux reconnus (PS4).":
+    'يُقارن الاسم بالاسم الذي يعرضه PS4 دون اعتبار للحروف الكبيرة أو الرموز (مثلاً « call of duty black ops 4 » يجد « Call of Duty®: Black Ops 4 »). العداد يعرض كل وقت اللعب؛ فقط الدقائق المجانية لا تُدفع. يعمل فقط مع الألعاب المكتشفة (PS4).',
+  'code (inchangé)':'الرمز (بدون تغيير)','prix 15 min':'سعر 15 د','CODE':'الرمز','code':'الرمز'
+  };
+
+  var WD={'lun.':'الاثنين','mar.':'الثلاثاء','mer.':'الأربعاء','jeu.':'الخميس','ven.':'الجمعة','sam.':'السبت','dim.':'الأحد'};
+  /* durées, monnaie, unités */
+  function d(s){
+    return String(s).replace(/(\d+) h (\d{2})\b/g,'$1 س $2 د').replace(/(\d+) h\b/g,'$1 س').replace(/(\d+) min\b/g,'$1 د')
+      .replace(/(\d+) s\b/g,'$1 ث').replace(/\bDA\b/g,'دج').replace(/(\d+) W\b/g,'$1 واط');
+  }
+  function t1(x){var r=tr1(x);return r==null?d(x):r;}
+  var P=[
+    [/^(\d\d:\d\d) · (.+?) : (.+)$/,function(m){return m[1]+' · '+(AR[m[2]]||m[2])+' : '+t1(m[3]);}],
+    [/^(lun\.|mar\.|mer\.|jeu\.|ven\.|sam\.|dim\.) (\d\d\/\d\d)$/,function(m){return WD[m[1]]+' '+m[2];}],
+    [/^Début (\d\d:\d\d)( \(auto\))?$/,function(m){return 'البداية '+m[1]+(m[2]?' (تلقائي)':'');}],
+    [/^Prêt depuis (\d\d:\d\d)$/,function(m){return 'جاهز منذ '+m[1];}],
+    [/^reste (.+)$/,function(m){return 'المتبقي '+d(m[1]);}],
+    [/^dépassé de (.+)$/,function(m){return 'تجاوز بـ '+d(m[1]);}],
+    [/^coupure dans (.+)$/,function(m){return 'إطفاء الشاشة بعد '+m[1];}],
+    [/^forfait (.+)$/,function(m){return 'حصة '+d(m[1]);}],
+    [/^Gagné aujourd'hui : (.+)$/,function(m){return 'مداخيل اليوم: '+d(m[1]);}],
+    [/^Aujourd'hui : (.+)$/,function(m){return 'اليوم: '+d(m[1]);}],
+    [/^(.+) \/ 15 min$/,function(m){return d(m[1])+' / 15 د';}],
+    [/^(\d+) × (\d+) min \+ dépassement \((.+)\)$/,function(m){return m[1]+' × '+m[2]+' د + تجاوز ('+d(m[3])+')';}],
+    [/^(\d+) × (\d+) min$/,function(m){return m[1]+' × '+m[2]+' د';}],
+    [/^En jeu : (.+)$/,function(m){return 'يلعب: '+m[1];}],
+    [/^En jeu · (\d+) W$/,function(m){return 'يلعب · '+m[1]+' واط';}],
+    [/^PS5 allumée · menu · (\d+) W$/,function(m){return 'PS5 يعمل · القائمة · '+m[1]+' واط';}],
+    [/^par (.+)$/,function(m){return 'بواسطة '+(AR[m[1]]||m[1]);}],
+    [/^remise −(.+)$/,function(m){return 'تخفيض −'+d(m[1]);}],
+    [/^valeur (.+)$/,function(m){return 'القيمة '+d(m[1]);}],
+    [/^Écart : (.+?)( \(il manque de l'argent\)| \(il y a plus\)| ✓)?$/,function(m){
+      var s={' (il manque de l\'argent)':' (ينقص مال)',' (il y a plus)':' (يوجد مال زائد)',' ✓':' ✓'};return 'الفرق: '+d(m[1])+(m[2]?s[m[2]]:'');}],
+    [/^ex : (.+)$/,function(m){return 'مثال: '+m[1];}],
+    [/^Exemple PS4 : (\d+) min = (.+) · (\d+) min = (.+)\. Mettre 0 pour désactiver\.$/,function(m){
+      return 'مثال PS4: '+m[1]+' د = '+d(m[2])+' · '+m[3]+' د = '+d(m[4])+'. ضع 0 للتعطيل.';}],
+    [/^… il paie en plus \(prix fixe, (.+)\)$/,function(m){return '… يدفع زيادة (سعر ثابت، '+d(m[1])+')';}],
+    [/^Annuler la session du (.+) sans encaisser \?$/,function(m){return 'إلغاء جلسة '+m[1]+' بدون تحصيل؟';}],
+    [/^(.+) · (PS4|PS5|\?) · IP (\S+) · (allumée|repos)(?: · (.+))?$/,function(m){
+      return m[1]+' · '+m[2]+' · IP '+m[3]+' · '+AR[m[4]]+(m[5]?' · '+m[5]:'');}],
+    [/^Partie d'avant à encaisser : (.+)$/,function(m){return 'اللعبة السابقة للتحصيل: '+d(m[1]);}],
+    [/^✓ Encaisser (.+)$/,function(m){return '✓ تحصيل '+d(m[1]);}],
+    [/^Encaisser (.+) pour la partie d'avant du (.+) \?$/,function(m){return 'تحصيل '+d(m[1])+' للعبة السابقة في '+m[2]+'؟';}],
+    [/^Nouvelle partie \((.+)\) : chrono reparti de 0\. La partie d'avant \((.+), (.+)\) est À ENCAISSER\.$/,function(m){
+      return 'لعبة جديدة ('+m[1]+'): العداد بدأ من 0. اللعبة السابقة ('+d(m[2])+'، '+d(m[3])+') يجب تحصيلها.';}],
+    [/^jeu : (.+) · partie d'avant à encaisser : (.+)$/,function(m){return 'اللعبة: '+m[1]+' · اللعبة السابقة للتحصيل: '+d(m[2]);}],
+    [/^(.+) pour (.+) \(partie d'avant\)$/,function(m){return d(m[1])+' مقابل '+d(m[2])+' (اللعبة السابقة)';}],
+    [/^partie d'avant, valeur (.+)$/,function(m){return 'اللعبة السابقة، القيمة '+d(m[1]);}],
+    [/^Fermeture : partie jamais encaissée \((.+), (.+)\)\.$/,function(m){return 'الإغلاق: لعبة لم تُحصَّل أبداً ('+d(m[1])+'، '+d(m[2])+').';}],
+    [/^Trop de codes faux sur cet appareil : réessaie dans (\d+) min\.$/,function(m){return 'رموز خاطئة كثيرة على هذا الجهاز: أعد المحاولة بعد '+m[1]+' د.';}],
+    [/^Jeu fermé, pas encaissé depuis (\d+) min : encaissé automatiquement (.+) \((.+)\)\. Prends l'argent au joueur\.$/,function(m){return 'اللعبة مغلقة ولم تُحصَّل منذ '+m[1]+' د: تم التحصيل تلقائياً '+d(m[2])+' ('+d(m[3])+'). خذ المال من اللاعب.';}],
+    [/^Erreur : (.+)$/,function(m){return 'خطأ: '+m[1];}],
+    [/^Rapport impossible : (.+)$/,function(m){return 'تعذّر التقرير: '+m[1];}],
+    [/^Le PC de la salle n'envoie plus rien depuis (.+?)\. Il est peut-être éteint ou sans Internet\.(?: Chronos figés à (\d\d:\d\d)\.)?$/,function(m){
+      return 'حاسوب القاعة لم يرسل شيئاً منذ '+d(m[1])+'. ربما هو مطفأ أو بدون إنترنت.'+(m[2]?' العدادات متوقفة عند '+m[2]+'.':'');}],
+    [/^Chrono arrêté à (\d\d:\d\d) \(heure où l'appli s'est fermée\) : (.+) comptées\. À encaisser, reprendre ou annuler\.$/,function(m){
+      return 'توقف العداد عند '+m[1]+' (وقت إغلاق التطبيق): '+d(m[2])+' محسوبة. للتحصيل أو الاستئناف أو الإلغاء.';}],
+    [/^Heure de fermeture \((\d\d:\d\d)\) : chrono arrêté\. À encaisser ou annuler\.$/,function(m){
+      return 'وقت الإغلاق ('+m[1]+'): توقف العداد. للتحصيل أو الإلغاء.';}],
+    [/^Session très longue \((.+)\) : vérifie que quelqu'un joue vraiment\.$/,function(m){
+      return 'جلسة طويلة جداً ('+d(m[1])+'): تحقق أن أحداً يلعب فعلاً.';}],
+    [/^Jeu resté ouvert \((.+)\) depuis (.+) après l'encaissement, sans chrono : si un nouveau client joue, appuie sur « (?:Libre|Démarrer) »\.$/,function(m){
+      return 'اللعبة بقيت مفتوحة ('+m[1]+') منذ '+d(m[2])+' بعد التحصيل، بدون عداد: إذا كان زبون جديد يلعب، اضغط « تشغيل ».';}],
+    [/^jeu resté ouvert après encaissement \((.+)\)$/,function(m){return 'اللعبة بقيت مفتوحة بعد التحصيل ('+d(m[1])+')';}],
+    [/^Par tranche de (\d+) min$/,function(m){return 'حسب حصة '+m[1]+' د';}],
+    [/^jusqu'à (\d+) min = \+(.+)$/,function(m){return 'حتى '+m[1]+' د = +'+d(m[2]);}],
+    [/^Prix \/ (\d+) min$/,function(m){return 'السعر / '+m[1]+' د';}],
+    [/^(\d+) min × (.+) \/ min$/,function(m){return m[1]+' د × '+d(m[2])+' / د';}],
+    [/^(.+) \/ min$/,function(m){return d(m[1])+' / د';}],
+    [/^(.+) \/ (\d+) min$/,function(m){return d(m[1])+' / '+m[2]+' د';}],
+    [/^Prix par type de poste, pour une tranche \((.+)\)$/,function(m){return 'السعر حسب نوع المنصة، لكل حصة ('+d(m[1])+')';}],
+    [/^… il paie en plus \((.+)\)$/,function(m){return '… يدفع زيادة ('+d(m[1])+')';}],
+    [/^Arrondir le montant au \((.+) supérieur\)$/,function(m){return 'تقريب المبلغ إلى ('+d(m[1])+' الأعلى)';}],
+    [/^Exemple (.+?) : (.+)$/,function(m){return 'مثال '+m[1]+': '+m[2].split(' · ').map(x=>d(x)).join(' · ');}],
+    [/^Dernière modification : (.+?)(?: · (.+))?$/,function(m){return 'آخر تعديل: '+(AR[m[1]]||m[1])+(m[2]?' · '+m[2]:'');}],
+    [/^Tarifs modifiés à distance par (.+)\.$/,function(m){return 'عُدّلت الأسعار عن بعد بواسطة '+(AR[m[1]]||m[1])+'.';}],
+    [/^à distance par (.+)$/,function(m){return 'عن بعد بواسطة '+(AR[m[1]]||m[1]);}],
+    [/^Prix manquant pour (.+)\.$/,function(m){return 'السعر ناقص لـ '+m[1]+'.';}],
+    [/^(.+?) \(après (\d+) min offertes\)$/,function(m){return t1(m[1])+' (بعد '+m[2]+' د مجانية)';}],
+    [/^🎁 offert encore (.+)$/,function(m){return '🎁 مجاني لمدة '+d(m[1]);}],
+    [/^🎁 (\d+) min offertes$/,function(m){return '🎁 '+m[1]+' د مجانية';}],
+    [/^(\d+) min$/,function(m){return m[1]+' د';}],
+    [/^appli fermée à (\d\d:\d\d)$/,function(m){return 'أُغلق التطبيق عند '+m[1];}],
+    [/^heure de fermeture (\d\d:\d\d)$/,function(m){return 'وقت الإغلاق '+m[1];}],
+    [/^session de plus de (.+)$/,function(m){return 'جلسة أطول من '+d(m[1]);}],
+    [/^En direct · mis à jour il y a (\d+) s · actualisé toutes les (\d+) s$/,function(m){
+      return 'مباشر · آخر تحديث منذ '+m[1]+' ث · يتحدث كل '+m[2]+' ث';}],
+    [/^Lecture impossible \((.+)\)\.$/,function(m){return 'تعذّرت القراءة ('+m[1]+').';}],
+    /* alertes envoyées par le PC */
+    [/^Remise : encaissé (.+) au lieu de (.+)\.$/,function(m){return 'تخفيض: حُصّل '+d(m[1])+' بدلاً من '+d(m[2])+'.';}],
+    [/^Session annulée sans encaisser \((\d+) min, valeur (.+)\)\.$/,function(m){return 'جلسة ملغاة بدون تحصيل ('+m[1]+' د، القيمة '+d(m[2])+').';}],
+    [/^L'appli a été ARRÊTÉE de (\S+) à (\S+) \((.+?)\)(?: – postes en cours : (.+))?\.$/,function(m){
+      return 'التطبيق كان متوقفاً من '+m[1]+' إلى '+m[2]+' ('+d(m[3])+')'+(m[4]?' – منصات جارية: '+m[4]:'')+'.';}],
+    [/^Jeu lancé \((.+)\) sans passer par la caisse : chrono démarré automatiquement\.$/,function(m){
+      return 'شُغّلت لعبة ('+m[1]+') دون المرور بالصندوق: بدأ العداد تلقائياً.';}],
+    [/^Plus de jeu depuis (\d+) s : chrono en pause \(à encaisser ou reprendre\)\.$/,function(m){
+      return 'لا لعب منذ '+m[1]+' ث: العداد متوقف (للتحصيل أو الاستئناف).';}],
+    [/^Pause de plus de (.+) avec le jeu ouvert \((.+)\) : vérifie qu'on ne joue pas\.$/,function(m){
+      return 'توقف لأكثر من '+d(m[1])+' واللعبة مفتوحة ('+m[2]+'): تحقق أن أحداً لا يلعب.';}],
+    [/^On joue \((.+)\) sur un poste LIBRE, sans chrono\.$/,function(m){return 'يوجد لعب ('+m[1]+') على منصة متاحة، بدون عداد.';}],
+    [/^On joue \((.+)\) alors que le chrono est en PAUSE depuis (.+)\.$/,function(m){return 'يوجد لعب ('+m[1]+') والعداد متوقف منذ '+d(m[2])+'.';}],
+    [/^Partie terminée depuis (.+) mais PAS ENCAISSÉE \((.+)\)\.$/,function(m){return 'انتهت اللعبة منذ '+d(m[1])+' لكن لم تُحصّل ('+d(m[2])+').';}],
+    [/^Écart de caisse à la fermeture : (.+) \(compté (.+), attendu (.+)\)\.$/,function(m){
+      return 'فرق في الصندوق عند الإغلاق: '+d(m[1])+' (المعدود '+d(m[2])+'، المتوقع '+d(m[3])+').';}],
+    [/^Le code de (.+) doit avoir au moins 4 chiffres\.$/,function(m){return 'يجب أن يتكون رمز '+m[1]+' من 4 أرقام على الأقل.';}],
+    [/^Donne un code à (.+)\.$/,function(m){return 'أعطِ رمزاً لـ '+m[1]+'.';}],
+    /* détails du journal */
+    [/^(\d[\d\s\u202f]*(?:,\d+)? \S+) pour (.+?)(?: \(calcul : (.+)\))?$/,function(m){
+      return d(m[1])+' مقابل '+d(m[2])+(m[3]?' (الحساب: '+d(m[3])+')':'');}],
+    [/^(.+) de jeu, valeur (.+)$/,function(m){return d(m[1])+' لعب، القيمة '+d(m[2]);}],
+    [/^à (\d.*)$/,function(m){return 'عند '+d(m[1]);}],
+    [/^jeu : (.+)$/,function(m){return 'اللعبة: '+m[1];}],
+    [/^jeu quitté \((.+)\)$/,function(m){return 'أُغلقت اللعبة ('+d(m[1])+')';}],
+    [/^pause de plus de (.+), jeu ouvert$/,function(m){return 'توقف لأكثر من '+d(m[1])+'، اللعبة مفتوحة';}],
+    [/^compté (.+), attendu (.+), écart (.+)$/,function(m){return 'المعدود '+d(m[1])+'، المتوقع '+d(m[2])+'، الفرق '+d(m[3]);}],
+    [/^(.+) sans surveillance$/,function(m){return d(m[1])+' بدون مراقبة';}]
+  ];
+
+  function tr1(t){
+    if(Object.prototype.hasOwnProperty.call(AR,t))return AR[t];
+    var i,m;
+    for(i=0;i<P.length;i++){m=t.match(P[i][0]);if(m)return P[i][1](m);}
+    /* symbole au début (🎮, ⚠️, –, ·, +, ▶ ...) */
+    m=t.match(/^([^\p{L}\p{N}«(]+)(.+)$/u);
+    if(m){var r=tr1(m[2]);if(r!=null)return m[1]+r;}
+    /* symbole à la fin */
+    m=t.match(/^(.+?)(\s*[^\p{L}\p{N})».!?…%]+)$/u);
+    if(m){var r2=tr1(m[1]);if(r2!=null)return r2+m[2];}
+    /* plusieurs morceaux séparés par « · » */
+    if(t.indexOf(' · ')>0){
+      var parts=t.split(' · '),any=false,out=[];
+      for(i=0;i<parts.length;i++){var x=tr1(parts[i]);if(x!=null)any=true;out.push(x==null?d(parts[i]):x);}
+      if(any)return out.join(' · ');
+    }
+    /* nombres + unités seulement */
+    if(/\d/.test(t)&&/^[\d\s\u202f:.,\/+\-−–≈×→=()]*(?:(?:h|min|s|DA|W)[\d\s\u202f:.,\/+\-−–≈×→=()]*)*$/.test(t)){var y=d(t);return y!==t?y:null;}
+    return null;
+  }
+  window.salleTr=function(s){var t=String(s).trim();if(!t)return s;var r=tr1(t);return r==null?s:String(s).replace(t,r);};
+
+  var done=new WeakMap();
+  function trNode(n){
+    var v=n.nodeValue;if(!v||!v.trim())return;
+    if(done.get(n)===v)return;
+    var pe=n.parentElement;
+    if(pe&&(pe.tagName==='SCRIPT'||pe.tagName==='STYLE'||pe.tagName==='TEXTAREA'))return;
+    var out;
+    if(pe&&pe.hasAttribute('data-ar')&&pe.childNodes.length===1)out=pe.getAttribute('data-ar');
+    else out=window.salleTr(v);
+    if(out!==v)n.nodeValue=out;
+    done.set(n,n.nodeValue);
+  }
+  function trEl(el){
+    if(el.nodeType===3){trNode(el);return;}
+    if(el.nodeType!==1)return;
+    if(el.hasAttribute&&el.hasAttribute('placeholder')){var p=el.getAttribute('placeholder'),q=window.salleTr(p);if(q!==p)el.setAttribute('placeholder',q);}
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT),n;
+    while((n=w.nextNode())){
+      if(n.nodeType===3)trNode(n);
+      else if(n.hasAttribute('placeholder')){var a=n.getAttribute('placeholder'),b=window.salleTr(a);if(b!==a)n.setAttribute('placeholder',b);}
+    }
+  }
+  function start(){
+    var css=document.createElement('style');
+    css.textContent='#btnLang{font-weight:700}.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}'+
+      (LANG==='ar'?'html[dir=rtl] th,html[dir=rtl] td{text-align:right}html[dir=rtl] td.r,html[dir=rtl] th.r{text-align:left}'+
+      'html[dir=rtl] .time,html[dir=rtl] .money,html[dir=rtl] .big{direction:ltr;unicode-bidi:isolate}'+
+      'html[dir=rtl] body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif}'+
+      'html[dir=rtl] .banner ul{padding-left:0;padding-right:18px}':'');
+    document.head.appendChild(css);
+    if(LANG!=='ar')return;
+    document.documentElement.lang='ar';document.documentElement.dir='rtl';
+    if(AR[document.title])document.title=AR[document.title];
+    trEl(document.body);
+    new MutationObserver(function(ms){
+      for(var i=0;i<ms.length;i++){
+        var m=ms[i];
+        if(m.type==='characterData')trNode(m.target);
+        else for(var j=0;j<m.addedNodes.length;j++)trEl(m.addedNodes[j]);
+        if(m.type==='childList'&&m.target.nodeType===1&&m.addedNodes.length===1&&m.addedNodes[0].nodeType===3)trNode(m.addedNodes[0]);
+      }
+    }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  /* bouton FR / عربي */
+  window.salleLangButton=function(){
+    var b=document.createElement('button');b.className='b-ghost';b.id='btnLang';
+    b.textContent=LANG==='ar'?'FR':'عربي';
+    b.onclick=function(){try{localStorage.setItem('salle_lang',LANG==='ar'?'fr':'ar');}catch(e){}location.reload();};
+    return b;
+  };
+  start();
+})();
+</script>
+<script>
+/* ===== Grille tarifaire (même calcul que le PC) ===== */
+function tCat(T,p){
+  const cid=(T.postes||{})[String(p.id)]||(T.categories[0]&&T.categories[0].id);
+  return T.categories.find(c=>c.id===cid)||T.categories[0];
+}
+function tNorm(x){return String(x||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
+function tPrice(T,p){const cat=tCat(T,p);return cat?cat.price:0;}
+function tFree(T,p,game){
+  const g=tNorm(game==null?p.game:game);if(!g)return 0;
+  for(const gm of (T.games||[])){const m=tNorm(gm.match);if(m&&g.includes(m))return (gm.free_min||0)*60000;}
+  return 0;
+}
+function tBill(T,p,ms){
+  const step=T.step||15,price=tPrice(T,p),free=tFree(T,p);
+  ms=ms-free;
+  if(ms<=0)return{c:0,full:0,extra:0,mode:T.mode,step,price,free};
+  if(T.mode==='minute'){
+    const mins=Math.max(Math.ceil(ms/60000-1e-9),T.min_minutes||0),r=T.round_to||100;
+    return{c:Math.ceil(mins*price/step/r-1e-9)*r,full:mins,extra:0,mode:'minute',step,price,free};
+  }
+  const sm=step*60000;let full=Math.floor(ms/sm);const rest=ms-full*sm,om=(T.overflow_max||0)*60000,fee=T.overflow_fee||0;let extra=0;
+  if(rest>0){if(full>=1&&om&&rest<=om)extra=fee;else full+=1;}
+  return{c:full*price+extra,full,extra,mode:'tranche',step,price,free};
+}
+function fmPM(fm,c){ /* prix par minute : 2 décimales si besoin (ex : 3,33 DA) */
+  if(Math.abs(c-Math.round(c/100)*100)<0.5)return fm(Math.round(c/100)*100);
+  const cur=fm(0).replace(/^[\d\s,.\u202f-]+/,'');return (c/100).toFixed(2).replace('.',',')+' '+cur;}
+function tDetail(B,fm){
+  const fr=B.free?' (après '+Math.round(B.free/60000)+' min offertes)':'';
+  if(B.mode==='minute')return B.full+' min × '+fmPM(fm,B.price/B.step)+' / min'+fr;
+  return B.full+' × '+B.step+' min'+(B.extra?' + dépassement ('+fm(B.extra)+')':'')+fr;
+}
+function tPriceLabel(T,p,fm){
+  const pr=tPrice(T,p),st=T.step||15;
+  return T.mode==='minute'?fmPM(fm,pr/st)+' / min':fm(pr)+' / '+st+' min';
+}
+/* résumé lisible de la grille */
+function tSummaryHTML(T,postes,fm,esc){
+  const st=T.step||15;
+  let h=`<div class="line"><span>Calcul</span><b>${T.mode==='minute'?'À la minute':'Par tranche de '+st+' min'}</b></div>`;
+  if(T.mode!=='minute')h+=`<div class="line"><span>Dépassement</span><b>${T.overflow_max?'jusqu\'à '+T.overflow_max+' min = +'+fm(T.overflow_fee):'désactivé'}</b></div>`;
+  else h+=`<div class="line"><span>Minimum facturé</span><b>${T.min_minutes||0} min</b></div>`;
+  h+='<table style="margin-top:8px"><thead><tr><th>Type de poste</th><th class="r">Prix / '+st+' min</th><th class="r">Prix / min</th><th class="r">Postes</th></tr></thead><tbody>';
+  T.categories.forEach(c=>{const n=postes.filter(p=>(T.postes||{})[String(p.id)]===c.id).length;
+    h+=`<tr><td>${esc(c.name)}</td><td class="r">${fm(c.price)}</td><td class="r">${fmPM(fm,c.price/st)}</td><td class="r">${n}</td></tr>`;});
+  h+='</tbody></table>';
+  const gl=(T.games||[]).filter(g=>g.free_min);
+  if(gl.length){
+    h+='<table style="margin-top:8px"><thead><tr><th>Jeu</th><th class="r">Minutes offertes</th></tr></thead><tbody>';
+    gl.forEach(g=>{h+=`<tr><td>${esc(g.match)}</td><td class="r">${g.free_min} min</td></tr>`;});
+    h+='</tbody></table>';
+  }
+  if(T.by)h+=`<div class="hint" style="margin-top:6px">Dernière modification : ${esc(T.by)}${T.version>1?' · '+new Date(T.version).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}</div>`;
+  return h;
+}
+/* éditeur de la grille */
+function tEditorHTML(T,postes,cur,toMoney,esc){
+  const st=T.step||15;
+  const catRow=c=>`<div class="tcat" data-cid="${esc(c.id)}" style="display:grid;grid-template-columns:1fr 110px 40px;gap:6px;margin-bottom:6px"><input class="tcn" value="${esc(c.name)}" placeholder="Nom (ex : PS5)"><input class="tcp" inputmode="decimal" value="${toMoney(c.price)}" placeholder="prix"><button class="b-ghost tdel" type="button">✕</button></div>`;
+  const gameRow=g=>`<div class="tgame" style="display:grid;grid-template-columns:1fr 90px 40px;gap:6px;margin-bottom:6px"><input class="tgm" value="${esc(g.match||'')}" placeholder="Nom du jeu (ex : eFootball)"><input class="tgf" type="number" min="0" max="60" value="${g.free_min||0}" placeholder="min"><button class="b-ghost tdel" type="button">✕</button></div>`;
+  return `<div class="secbox"><b>💰 Grille tarifaire</b>
+    <label>Mode de calcul</label><select id="tMode"><option value="tranche">Par tranche (ex : chaque 15 min)</option><option value="minute">À la minute (prix exact)</option></select>
+    <label>Durée d'une tranche (minutes)</label><input id="tStep" type="number" min="1" max="120" value="${st}">
+    <label>Prix par type de poste, pour une tranche (${esc(cur)})</label><div id="tCats">${T.categories.map(catRow).join('')}</div>
+    <button class="b-ghost" id="tAddCat" type="button" style="width:100%">+ Ajouter un type de poste</button>
+    <div id="tTr"><label>Dépassement : si le joueur dépasse sa tranche de (minutes, 0 = désactivé)</label><input id="tOM" type="number" min="0" max="119" value="${T.overflow_max||0}">
+      <label>… il paie en plus (${esc(cur)})</label><input id="tOF" inputmode="decimal" value="${toMoney(T.overflow_fee||0)}"></div>
+    <div id="tMn"><label>Minimum facturé (minutes)</label><input id="tMin" type="number" min="0" max="240" value="${T.min_minutes||0}">
+      <label>Arrondir le montant au (${esc(cur)} supérieur)</label><select id="tRound"><option value="100">1</option><option value="500">5</option><option value="1000">10</option><option value="5000">50</option></select></div>
+    <label>Minutes offertes au début de chaque jeu (ex : choix des équipes) : le compteur d'argent commence après</label>
+    <div style="display:grid;grid-template-columns:1fr 90px 40px;gap:6px;font-size:12px;color:var(--mut)"><span>Jeu</span><span>Minutes</span><span></span></div>
+    <div id="tGames">${(T.games||[]).map(gameRow).join('')}</div>
+    <button class="b-ghost" id="tAddGame" type="button" style="width:100%">+ Ajouter un jeu</button>
+    <div class="hint">Le nom est comparé au nom affiché par la PS4, sans tenir compte des majuscules ni des signes (ex : « call of duty black ops 4 » trouve « Call of Duty®: Black Ops 4 »). Le chrono affiche tout le temps joué ; seules les minutes offertes ne sont pas payées. Ne marche que pour les jeux reconnus (PS4).</div>
+    <label>Type de chaque poste</label><div id="tPostes">${postes.map(p=>`<div style="display:grid;grid-template-columns:1fr 140px;gap:6px;margin-bottom:6px;align-items:center"><span>${esc(p.name)}</span><select class="tpc" data-pid="${p.id}">${T.categories.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></div>`).join('')}</div>
+    <div class="hint" id="tEx"></div></div>`;
+}
+function tEditorBind(root,T,postes,toMoney,parseMoney,fm,esc){
+  const $q=s=>root.querySelector(s);
+  $q('#tMode').value=T.mode==='minute'?'minute':'tranche';
+  $q('#tRound').value=String(T.round_to||1000);
+  root.querySelectorAll('.tpc').forEach(sel=>{const v=(T.postes||{})[sel.dataset.pid];if(v)sel.value=v;});
+  const syncSel=()=>{const cats=[...root.querySelectorAll('.tcat')].map(r=>({id:r.dataset.cid,name:r.querySelector('.tcn').value.trim()||'?'}));
+    root.querySelectorAll('.tpc').forEach(sel=>{const v=sel.value;sel.innerHTML=cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');sel.value=cats.some(c=>c.id===v)?v:(cats[0]?cats[0].id:'');});};
+  const sync=()=>{syncSel();const m=$q('#tMode').value;$q('#tTr').style.display=m==='minute'?'none':'';$q('#tMn').style.display=m==='minute'?'':'none';
+    try{const N=tEditorRead(root,T,parseMoney);const p0=postes[0];if(p0){const ex=[10,17,30].map(x=>x+' min = '+fm(tBill(N,Object.assign({},p0,{game:''}),x*60000).c));$q('#tEx').textContent='Exemple '+p0.name+' : '+ex.join(' · ');}}catch(e){$q('#tEx').textContent='';}};
+  const bindDel=()=>root.querySelectorAll('.tdel').forEach(b=>b.onclick=()=>{b.closest('.tcat,.tgame').remove();sync();});
+  $q('#tAddCat').onclick=()=>{const id='c'+Date.now().toString(36);$q('#tCats').insertAdjacentHTML('beforeend',`<div class="tcat" data-cid="${id}" style="display:grid;grid-template-columns:1fr 110px 40px;gap:6px;margin-bottom:6px"><input class="tcn" placeholder="Nom (ex : PS5)"><input class="tcp" inputmode="decimal" placeholder="prix"><button class="b-ghost tdel" type="button">✕</button></div>`);bindDel();};
+  $q('#tAddGame').onclick=()=>{$q('#tGames').insertAdjacentHTML('beforeend',`<div class="tgame" style="display:grid;grid-template-columns:1fr 90px 40px;gap:6px;margin-bottom:6px"><input class="tgm" placeholder="Nom du jeu (ex : eFootball)"><input class="tgf" type="number" min="0" max="60" value="3" placeholder="min"><button class="b-ghost tdel" type="button">✕</button></div>`);bindDel();};
+  root.addEventListener('input',sync);root.addEventListener('change',sync);bindDel();sync();
+}
+function tEditorRead(root,T,parseMoney){
+  const $q=s=>root.querySelector(s);
+  const cats=[...root.querySelectorAll('.tcat')].map(r=>({id:r.dataset.cid,name:r.querySelector('.tcn').value.trim(),price:parseMoney(r.querySelector('.tcp').value)}));
+  for(const c of cats){if(!c.name)throw new Error('Donne un nom à chaque type de poste.');if(c.price==null)throw new Error('Prix manquant pour '+c.name+'.');}
+  if(!cats.length)throw new Error('Il faut au moins un type de poste.');
+  const games=[...root.querySelectorAll('.tgame')].map(r=>({match:r.querySelector('.tgm').value.trim(),free_min:Math.min(60,Math.max(0,parseInt(r.querySelector('.tgf').value,10)||0))})).filter(g=>g.match);
+  const postes={};root.querySelectorAll('.tpc').forEach(s=>{postes[s.dataset.pid]=s.value;});
+  return{mode:$q('#tMode').value,step:Math.max(1,parseInt($q('#tStep').value,10)||15),overflow_max:Math.max(0,parseInt($q('#tOM').value,10)||0),
+    overflow_fee:parseMoney($q('#tOF').value)||0,min_minutes:Math.max(0,parseInt($q('#tMin').value,10)||0),round_to:parseInt($q('#tRound').value,10)||100,
+    categories:cats,games,postes,version:T.version||0,by:T.by||''};
+}
+
+</script>
+<script>
+document.querySelector('header').appendChild(salleLangButton());
+let S=null,offset=0,lastSig='',lastHist='',lastAlerts='',connOk=true;
+const beeped={};
+const $=id=>document.getElementById(id);
+const now=()=>Date.now()+offset;
+
+/* ---------- serveur ---------- */
+function devTok(){try{return localStorage.getItem('salle_dev')||'';}catch(e){return '';}}
+function hdrs(){const h={'Content-Type':'application/json'};const t=devTok();if(t)h['X-Device']=t;return h;}
+async function api(path,body){
+  const r=await fetch(path,{method:body?'POST':'GET',headers:hdrs(),body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401&&j.need_device){deviceGate(j);throw new Error(j.error);}
+  if(!r.ok)throw new Error(j.error||('Erreur '+r.status));
+  return j;
+}
+let gateShown=false;
+function deviceGate(j){
+  if(gateShown)return;gateShown=true;
+  const g=document.createElement('div');g.id='devGate';
+  g.style.cssText='position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:18px';
+  g.innerHTML=`<div style="max-width:380px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px">
+    <h3 style="margin-top:0">🔒 Appareil non autorisé</h3>
+    <p class="hint">Pour utiliser l'appli sur cet appareil, l'admin doit l'autoriser une seule fois avec son code.</p>
+    ${j.owner_set?`<label>Nom de cet appareil</label><input id="gN" placeholder="ex : Téléphone de Zaki" maxlength="30">
+    <label>Code admin</label><input id="gC" type="password" inputmode="numeric" autocomplete="off">
+    <p id="gM" style="color:var(--red);min-height:18px"></p>
+    <button class="b-green" id="gOk" style="width:100%">Autoriser cet appareil</button>`:`<p style="color:var(--orange)">Le code admin n'est pas encore choisi : fais-le d'abord sur le PC de la salle (⚙️ Réglages).</p>`}</div>`;
+  document.body.appendChild(g);
+  if(j.owner_set)$('gOk').onclick=async()=>{
+    try{const r=await fetch('/api/device',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('gN').value,code:$('gC').value})});
+      const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||('Erreur '+r.status));
+      localStorage.setItem('salle_dev',d.token);location.reload();
+    }catch(e){$('gM').textContent=e.message;}
+  };
+}
+async function refresh(){
+  try{
+    const t0=Date.now();const d=await api('/api/state');const t1=Date.now();
+    offset=d.now-Math.round((t0+t1)/2);S=d;setConn(true);draw();
+  }catch(e){setConn(false);}
+}
+function setConn(ok){
+  if(ok===connOk)return;connOk=ok;
+  $('conn').innerHTML=ok?'':'<div class="banner err">⚠️ Connexion au PC de la salle perdue. Vérifie que le programme tourne et que tu es sur le même Wi-Fi.</div>';
+}
+async function act(id,a,extra){
+  try{await api('/api/action',Object.assign({id,a},extra||{}));}catch(e){toast(e.message);}
+  refresh();
+}
+function toast(m){openModal('<h3>Info</h3><p></p><button class="b-blue" style="width:100%">OK</button>');modal.querySelector('p').textContent=m;modal.querySelector('button').onclick=closeModal;}
+
+/* ---------- calculs ---------- */
+function elapsed(p){return p.acc+(p.status==='running'?now()-p.seg:0);}
+function priceOf(p){return p.price!=null?p.price:S.settings.price;}
+function bill(p,ms){if(S.tariffs)return tBill(S.tariffs,p,ms);const st=S.settings,step=parseInt(st.rounding,10)||1;if(ms<=0)return{c:0,full:0,extra:0};const sm=step*60000;let full=Math.floor(ms/sm);const rest=ms-full*sm,om=(st.overflow_max||0)*60000,fee=st.overflow_fee||0;let extra=0;if(rest>0){if(full>=1&&om&&rest<=om)extra=fee;else full+=1;}return{c:Math.round(full*priceOf(p)*step/60)+extra,full,extra};}
+function amountCents(p,ms){return bill(p,ms).c;}
+function billedMinutes(ms){const step=parseInt(S.settings.rounding,10)||1;const m=ms/60000;return m<=0?0:Math.ceil(m/step-1e-9)*step;}
+function dec(){return S.settings.decimals==null?2:S.settings.decimals;}
+function fmtMoney(c){return (c/100).toLocaleString('fr-FR',{minimumFractionDigits:dec(),maximumFractionDigits:dec()})+' '+S.settings.currency;}
+function per15(p){return S.tariffs?tPriceLabel(S.tariffs,p,fmtMoney):fmtMoney(priceOf(p)/4)+' / 15 min';}
+function earnedToday(p){return S.history.reduce((t,h)=>t+((h.pid!=null?h.pid===p.id:h.poste===p.name)?h.amount:0),0);}
+function fmtTime(ms){ms=Math.max(0,ms);const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+function fmtDur(ms){const m=Math.round(ms/60000);const h=Math.floor(m/60);return h?h+' h '+String(m%60).padStart(2,'0'):(m+' min');}
+function fmtClock(ts){return new Date(ts).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+const auto=p=>p.plug&&(p.plug.type==='shelly'||p.plug.type==='simu');
+const measured=p=>p.plug&&/-measure$/.test(p.plug.type||'');
+const detects=p=>p.console&&p.console.auto&&(p.console.type==='simu'||(p.console.type==='ps4'&&p.console.ip)||measured(p));
+const hasCons=p=>(p.console&&p.console.type!=='none')||measured(p);
+
+/* ---------- son ---------- */
+let actx=null;
+document.addEventListener('click',()=>{try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();}catch(e){}});
+function beep(){try{if(!actx)return;for(let i=0;i<3;i++){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+i*.35;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.3);}}catch(e){}}
+
+/* ---------- affichage ---------- */
+const grid=$('grid');
+function draw(){
+  const sig=JSON.stringify(S.postes.map(p=>[p.id,p.name,p.status,p.price,p.plug,p.console,p.cut,p.autop,!!p.limit,S.settings.currency,S.tariffs&&S.tariffs.version,p.game,JSON.stringify(p.due||[])]));
+  if(sig!==lastSig){lastSig=sig;buildCards();}
+  const hs=JSON.stringify([S.history,S.days,S.settings.currency,S.journal&&S.journal[0]&&S.journal[0].ts]);if(hs!==lastHist){lastHist=hs;renderHistory();renderDays();renderJournal();}
+  const as=JSON.stringify(S.alerts);if(as!==lastAlerts){if(lastAlerts&&S.alerts.length&&(!JSON.parse(lastAlerts).length||S.alerts[0].ts!==JSON.parse(lastAlerts)[0].ts))beep();lastAlerts=as;renderAlerts();}
+  tick();
+}
+function buildCards(){
+  grid.innerHTML='';
+  S.postes.forEach(p=>{
+    const c=document.createElement('div');c.className='card '+p.status;c.dataset.id=p.id;
+    c.innerHTML='<div class="top"><span class="name"></span><span class="badge"></span></div><div class="time"></div><div class="money"></div><div class="sub"></div><div class="sub today"></div>'+(hasCons(p)?'<div class="cons"></div>':'')+(auto(p)?'<div class="plug"></div>':'')+'<div class="actions"></div>';
+    c.querySelector('.name').textContent=(auto(p)?'🔌 ':'')+p.name;
+    const a=c.querySelector('.actions');
+    if(p.status==='idle'){
+      a.innerHTML=`<div class="price-tag">${detects(p)?'Préparer':'Démarrer'} · ${per15(p)}${detects(p)?' · le chrono part au lancement du jeu':''}${auto(p)?' · allume l\'écran':''}</div>
+      <div class="row"><button class="b-green" data-a="start" data-m="0" data-ar="▶ تشغيل (من 0)">▶ Démarrer (à partir de 0)</button></div>
+      <div class="quick" style="grid-template-columns:repeat(3,1fr);margin-top:6px"><button class="b-ghost" data-a="start" data-m="30">30 min</button><button class="b-ghost" data-a="start" data-m="60">1 h</button><button class="b-ghost" data-a="start" data-m="120">2 h</button></div>`;
+    }else if(p.status==='armed'){
+      a.innerHTML=`<div class="row"><button class="b-blue" data-a="startnow">▶ Démarrer maintenant</button></div>
+      <div class="row" style="margin-top:6px"><button class="b-ghost" data-a="add" data-m="30">+30 min</button><button class="b-ghost" data-a="cancel">Annuler</button></div>`;
+    }else{
+      a.innerHTML=`<div class="row">${p.status==='running'?'<button class="b-orange" data-a="pause">⏸ Pause</button>':'<button class="b-blue" data-a="resume">▶ Reprendre</button>'}<button class="b-red" data-a="stop">⏹ Encaisser</button></div>
+      <div class="row" style="margin-top:6px"><button class="b-ghost" data-a="add" data-m="30">+30 min</button><button class="b-ghost" data-a="add" data-m="60">+1 h</button><button class="b-ghost" data-a="cancel">Annuler</button></div>`;
+    }
+    (p.due||[]).forEach((d,i)=>a.insertAdjacentHTML('afterbegin',`<div class="due"><div>💰 <b>Partie d'avant à encaisser : ${fmtMoney(d.amount)}</b><br><small>${fmtClock(d.start)} → ${fmtClock(d.end)} · ${fmtDur(d.ms)}${d.game?' · '+esc(d.game):''}</small></div><button class="b-green" data-a="paydue" data-i="${i}">✓ Encaisser ${fmtMoney(d.amount)}</button></div>`));
+    if((p.console&&p.console.type==='simu')||(p.plug&&p.plug.type==='simu-measure'))a.insertAdjacentHTML('beforeend','<div class="row" style="margin-top:6px"><button class="b-ghost" data-a="simu">🎮 Simuler : lancer / quitter un jeu</button></div>');
+    grid.appendChild(c);
+  });
+}
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const id=parseInt(b.closest('.card').dataset.id,10);const p=S.postes.find(x=>x.id===id);if(!p)return;
+  const a=b.dataset.a,m=parseInt(b.dataset.m||'0',10);
+  if(a==='start'||a==='pause'||a==='resume'||a==='add'||a==='startnow')act(id,a,{m});
+  else if(a==='simu')api('/api/simu-game',{id}).then(refresh);
+  else if(a==='stop')openCheckout(p);
+  else if(a==='paydue'){const i=parseInt(b.dataset.i,10),d=(p.due||[])[i];if(d)confirmBox(`Encaisser ${fmtMoney(d.amount)} pour la partie d'avant du ${p.name} ?`,()=>act(id,'paydue',{i}));}
+  else if(a==='cancel')confirmBox(`Annuler la session du ${p.name} sans encaisser ?`,()=>act(id,'cancel'));
+});
+function tick(){
+  if(!S)return;let active=0;
+  S.postes.forEach(p=>{
+    const c=grid.querySelector(`.card[data-id="${p.id}"]`);if(!c)return;
+    const ms=elapsed(p);if(p.status!=='idle')active++;
+    c.querySelector('.time').textContent=fmtTime(ms);
+    c.querySelector('.money').textContent=(p.status==='idle'||p.status==='armed')?'—':fmtMoney(amountCents(p,ms));
+    const over=p.status!=='idle'&&p.limit&&ms>=p.limit;
+    c.classList.toggle('over',!!over);
+    let badge={idle:'Libre',running:'En jeu',paused:'En pause',armed:'En attente du jeu'}[p.status];
+    if(p.cut)badge='Temps fini · coupé';else if(over)badge='Temps fini !';else if(p.autop)badge='Plus en jeu · à encaisser';
+    c.querySelector('.badge').textContent=badge;
+    let sub='';
+    if(p.status==='armed'){sub='Prêt depuis '+fmtClock(p.start)+(p.pending?' · forfait '+fmtDur(p.pending):'');}
+    else if(p.status!=='idle'){
+      sub='Début '+fmtClock(p.start)+(p.auto?' (auto)':'');
+      if(p.limit){const left=p.limit-ms;sub+=left>0?' · reste '+fmtDur(left+30000):' · dépassé de '+fmtDur(-left);}
+      if(over&&!p.cut&&auto(p)){const g=S.settings.grace*60000-(ms-p.limit);if(g>0)sub+=' · coupure dans '+fmtTime(g).slice(3);}
+    }
+    if(S.tariffs&&p.status!=='idle'&&p.status!=='armed'){const fr=tFree(S.tariffs,p);if(fr)sub+=ms<fr?' · 🎁 offert encore '+fmtDur(Math.max(60000,fr-ms)):' · 🎁 '+Math.round(fr/60000)+' min offertes';}
+    c.querySelector('.sub').textContent=sub;
+    const e=earnedToday(p);c.querySelector('.today').textContent='Gagné aujourd\'hui : '+fmtMoney(e);
+    if(over&&!beeped[p.id+':'+p.start+':'+p.limit]){beeped[p.id+':'+p.start+':'+p.limit]=1;beep();}
+    const cl=c.querySelector('.cons');
+    if(cl){
+      const L=S.livec[String(p.id)],ps5=p.console.type==='ps5';
+      if(L&&L.via==='watts'){
+        if(L.app){cl.className='cons game';cl.textContent='🎮 En jeu · '+L.watts+' W';}
+        else if(L.power==='on'){cl.className='cons';cl.textContent='🎮 PS5 allumée · menu · '+L.watts+' W';}
+        else{cl.className='cons';cl.textContent='🎮 PS5 en mode repos';}
+      }
+      else if(!L){cl.className='cons';cl.textContent='Console : lecture…';}
+      else if(!L.online){cl.className=L.soft?'cons':'cons bad';cl.textContent='🎮 '+(L.err||'Console introuvable');}
+      else if(L.power!=='on'){cl.className='cons';cl.textContent='🎮 Console en mode repos';}
+      else if(ps5){cl.className='cons';cl.textContent='🎮 PS5 allumée (jeu non détectable)';}
+      else if(L.app){cl.className='cons game';cl.textContent='🎮 En jeu : '+L.app;}
+      else{cl.className='cons';cl.textContent='🎮 Allumée · dans le menu';}
+      if(!p.console.auto&&!ps5&&L&&L.online)cl.textContent+=' · auto désactivé';
+    }
+    const pl=c.querySelector('.plug');
+    if(pl){
+      const L=S.live[String(p.id)];
+      if(!L){pl.className='plug';pl.textContent='Prise : lecture…';}
+      else if(!L.online){pl.className='plug bad';pl.textContent='⚠️ Prise hors ligne'+(L.err?' ('+L.err.slice(0,40)+')':'');}
+      else{
+        const lit=L.watts>=S.settings.threshold;
+        pl.className='plug '+(L.on?'on':'off');
+        pl.textContent=(L.on?'Écran alimenté':'Écran coupé')+' · '+Math.round(L.watts)+' W'+(L.on?(lit?' · en marche':' · en veille'):'')+(p.plug.type==='simu'?' · (simulation)':'');
+      }
+    }
+  });
+  $('sActive').textContent=active+' / '+S.postes.length;
+  $('sToday').textContent=fmtMoney(S.history.reduce((t,h)=>t+h.amount,0));
+  const bo=$('btnOp');if(S.needsOperator){bo.style.display='';bo.textContent='👤 '+(S.me&&S.me.name?S.me.name:'Personne à la caisse');bo.style.borderColor=S.me&&S.me.name?'var(--line)':'var(--red)';}else bo.style.display='none';
+  renderCtrl();
+  const cc=$('sCloud');if(S.cloud&&S.cloud.enabled){cc.style.display='';const ok=S.cloud.ok&&now()-S.cloud.ts<40000;cc.querySelector('b').textContent=ok?'✓ envoyé':'⚠️ pas d\'Internet';cc.querySelector('b').style.color=ok?'var(--green)':'var(--red)';}
+}
+function renderAlerts(){
+  const el=$('alerts');
+  if(!S.alerts.length){el.innerHTML='';return;}
+  el.innerHTML='<div class="banner warn"><b>Alertes</b><ul></ul><button class="b-ghost" id="clrA">OK, vu</button></div>';
+  const ul=el.querySelector('ul');
+  S.alerts.slice(0,6).forEach(a=>{const li=document.createElement('li');li.textContent=fmtClock(a.ts)+' · '+a.poste+' : '+a.msg;ul.appendChild(li);});
+  $('clrA').onclick=async()=>{await api('/api/clear-alerts',{});refresh();};
+}
+function tableFor(list){
+  const ok=list.filter(h=>!h.cancelled),cx=list.filter(h=>h.cancelled);
+  const total=ok.reduce((t,h)=>t+h.amount,0),totalMs=ok.reduce((t,h)=>t+h.ms,0);
+  const disc=ok.reduce((t,h)=>t+Math.max(0,(h.calc??h.amount)-h.amount),0),lost=cx.reduce((t,h)=>t+(h.calc||0),0);
+  let html=`<div class="kpis"><div class="stat">Encaissé<b>${fmtMoney(total)}</b></div><div class="stat">Sessions<b>${ok.length}</b></div><div class="stat">Remises<b>${fmtMoney(disc)}</b></div><div class="stat">Annulées<b>${cx.length}${cx.length?' · '+fmtMoney(lost):''}</b></div></div>`;
+  html+='<table><thead><tr><th>Poste</th><th>Horaire</th><th class="r">Durée</th><th class="r">Montant</th></tr></thead><tbody>';
+  list.forEach(h=>{
+    let m=fmtMoney(h.amount);
+    if(h.cancelled)m='ANNULÉ<div class="tag">valeur '+fmtMoney(h.calc||0)+'</div>';
+    else if(h.calc!=null&&h.amount<h.calc)m+='<div class="tag">remise −'+fmtMoney(h.calc-h.amount)+'</div>';
+    html+=`<tr class="${h.cancelled?'cx':''}"><td>${esc(h.poste)}${h.game?'<div class="hint">'+esc(h.game)+'</div>':''}</td><td><span class="ltr">${fmtClock(h.start)} → ${fmtClock(h.end)}</span>${h.by?'<div class="hint">par '+esc(h.by)+'</div>':''}</td><td class="r">${fmtDur(h.ms)}</td><td class="r">${m}</td></tr>`;});
+  html+=`<tr><th colspan="2">Total encaissé</th><th class="r">${fmtDur(totalMs)}</th><th class="r">${fmtMoney(total)}</th></tr></tbody></table>`;
+  const by={};ok.forEach(h=>{by[h.poste]=by[h.poste]||{n:0,ms:0,c:0};by[h.poste].n++;by[h.poste].ms+=h.ms;by[h.poste].c+=h.amount;});
+  html+='<h2 style="margin-top:16px">Par poste</h2><table><thead><tr><th>Poste</th><th class="r">Sessions</th><th class="r">Temps</th><th class="r">Total</th></tr></thead><tbody>';
+  Object.keys(by).sort((a,b)=>a.localeCompare(b,'fr',{numeric:true})).forEach(k=>{const v=by[k];html+=`<tr><td>${esc(k)}</td><td class="r">${v.n}</td><td class="r">${fmtDur(v.ms)}</td><td class="r">${fmtMoney(v.c)}</td></tr>`;});
+  return html+'</tbody></table>';
+}
+function renderHistory(){
+  const el=$('hist');
+  if(!S.history.length){el.innerHTML='<div class="empty">Aucun encaissement pour l\'instant.</div>';return;}
+  el.innerHTML=tableFor(S.history);
+}
+function fmtDate(ts){return new Date(ts).toLocaleDateString('fr-FR',{weekday:'short',day:'2-digit',month:'2-digit'});}
+function dayExtra(d){
+  let h='';
+  if(d.counted!=null)h+=`<div class="line"><span>Caisse : compté / attendu</span><b>${fmtMoney(d.counted)} / ${fmtMoney(d.expected)}</b></div><div class="line"><span>Écart</span><b style="color:${d.ecart?'var(--red)':'var(--green)'}">${fmtMoney(d.ecart)}</b></div>`;
+  if(d.closedBy)h+=`<div class="line"><span>Clôturé par</span><b>${esc(d.closedBy)}</b></div>`;
+  const det=d.detected||{};const k=Object.keys(det);
+  if(k.length)h+='<h3 style="margin-top:12px">Contrôle PS4</h3><table><thead><tr><th>Poste</th><th class="r">Jeu ouvert</th><th class="r">Payé</th><th class="r">Pauses</th><th class="r">Non compté</th></tr></thead><tbody>'+k.map(n=>{const pz=det[n].paused||0,g=det[n].detected-det[n].billed-pz;return `<tr><td>${esc(n)}</td><td class="r">${fmtDur(det[n].detected)}</td><td class="r">${fmtDur(det[n].billed)}</td><td class="r">${pz?fmtDur(pz):'—'}</td><td class="r ${g>5*60000?'warn':''}">${g>5*60000?'⚠️ '+fmtDur(g):'—'}</td></tr>`;}).join('')+'</tbody></table>';
+  return h+'<div style="height:10px"></div>';
+}
+function dayJournal(d){
+  const J=d.journal||[];if(!J.length)return '';
+  return '<h3 style="margin-top:12px">Journal</h3>'+J.map(j=>`<div class="jr">${fmtClock(j.ts)} · <span class="w">${esc(j.by||'?')}</span> · ${esc(j.poste)} · <b>${esc(j.action)}</b>${j.detail?' – '+esc(j.detail):''}</div>`).join('');
+}
+function renderDays(){
+  const el=$('days');const D=S.days||[];
+  if(!D.length){el.innerHTML='<div class="empty">Chaque soir, « Clôturer la journée » range la journée ici.</div>';return;}
+  let html='<table><thead><tr><th>Jour</th><th class="r">Sessions</th><th class="r">Annulées</th><th class="r">Total</th><th class="r">Écart caisse</th></tr></thead><tbody>';
+  D.forEach((d,i)=>{html+=`<tr data-day="${i}" style="cursor:pointer"><td>${fmtDate(d.from)} <span class="hint">▸ détail</span></td><td class="r">${d.count}</td><td class="r">${d.cancelled||0}</td><td class="r">${fmtMoney(d.total)}</td><td class="r ${d.ecart?'warn':''}">${d.ecart==null?'—':fmtMoney(d.ecart)}</td></tr>`;});
+  el.innerHTML=html+'</tbody></table>';
+  el.querySelectorAll('tr[data-day]').forEach(tr=>tr.onclick=()=>{const d=D[+tr.dataset.day];openModal('<h3>'+fmtDate(d.from)+'</h3>'+dayExtra(d)+tableFor(d.entries||[])+dayJournal(d)+'<button class="b-blue" style="width:100%;margin-top:12px" id="dClose">Fermer</button>');$('dClose').onclick=closeModal;});
+}
+
+/* ---------- fenêtres ---------- */
+const mbg=$('mbg'),modal=$('modal');
+function openModal(h){modal.innerHTML=h;mbg.classList.add('show');}
+function closeModal(){mbg.classList.remove('show');}
+mbg.addEventListener('click',e=>{if(e.target===mbg)closeModal();});
+function confirmBox(msg,ok){
+  openModal('<h3>Confirmer</h3><p></p><div class="row" style="margin-top:14px"><button class="b-ghost" id="mNo">Non</button><button class="b-red" id="mYes">Oui</button></div>');
+  modal.querySelector('p').textContent=msg;$('mNo').onclick=closeModal;$('mYes').onclick=()=>{closeModal();ok();};
+}
+const cents=v=>{const f=parseFloat(String(v).replace(',','.'));return isFinite(f)&&f>=0?Math.round(f*100):null;};
+const euros=c=>(c/100).toFixed(dec()).replace('.',',');
+
+async function openCheckout(p){
+  if(p.status==='running'){await act(p.id,'pause');p=S.postes.find(x=>x.id===p.id);}
+  const ms=elapsed(p),B=bill(p,ms),c=B.c,step=parseInt(S.settings.rounding,10)||1;
+  const isAdmin=!S.needsOperator||(S.me&&S.me.name==='Admin');
+  const detail=S.tariffs?tDetail(B,fmtMoney):B.full+' × '+step+' min'+(B.extra?' + dépassement ('+fmtMoney(B.extra)+')':'');
+  openModal(`<h3>Encaisser – <span id="cn"></span></h3>
+    <div class="line"><span>Début</span><b>${fmtClock(p.start)}</b></div>
+    <div class="line"><span>Temps joué</span><b>${fmtTime(ms)}</b></div>
+    <div class="line"><span>Facturé</span><b>${detail}</b></div>
+    <div class="line"><span>Tarif</span><b>${per15(p)}</b></div>${S.tariffs&&p.game?`<div class="line"><span>Jeu</span><b>${esc(p.game)}</b></div>`:''}
+    <div class="big">${fmtMoney(c)}</div>
+    ${isAdmin?`<label>Montant encaissé (admin : modifiable)</label><input id="cAmt" inputmode="decimal" value="${euros(c)}">`:'<p class="hint" style="text-align:center">Montant fixé par l\'appli. Seul l\'admin peut le changer.</p>'}
+    <div class="row" style="margin-top:14px"><button class="b-ghost" id="cBack">Retour (reprendre)</button><button class="b-green" id="cOk">✓ Encaisser</button></div>`);
+  $('cn').textContent=p.name;
+  $('cBack').onclick=()=>{closeModal();act(p.id,'resume');};
+  $('cOk').onclick=()=>{const v=isAdmin&&$('cAmt')?cents($('cAmt').value):null;closeModal();act(p.id,'checkout',{amount:v==null?c:v});};
+}
+
+function billedMs(p){let ms=(p.due||[]).reduce((t,d)=>t+d.ms,0)+S.history.reduce((t,h)=>t+((!h.cancelled&&(h.pid!=null?h.pid===p.id:h.poste===p.name))?h.ms:0),0);if(p.status==='running'||p.status==='paused')ms+=elapsed(p);return ms;}
+let lastCtrl='';
+function renderCtrl(){
+  const rows=S.postes.filter(p=>(S.detected&&S.detected[String(p.id)]!=null)||(p.console&&((p.console.type==='ps4'&&p.console.ip)||p.console.type==='simu')));
+  let html;
+  if(!rows.length)html='<div class="empty">Règle l\'adresse IP des PS4 pour activer ce contrôle.</div>';
+  else{
+    html='<table><thead><tr><th>Poste</th><th class="r">Jeu ouvert</th><th class="r">Payé / en cours</th><th class="r">Pauses</th><th class="r">Non compté</th></tr></thead><tbody>';
+    rows.forEach(p=>{const k=String(p.id),d=(S.detected||{})[k]||0,b=billedMs(p),pz=(S.pausedSeen||{})[k]||0,gap=d-b-pz,bad=gap>5*60000,longp=pz>15*60000;
+      html+=`<tr><td>${esc(p.name)}</td><td class="r">${fmtDur(d)}</td><td class="r">${fmtDur(b)}</td><td class="r" style="${longp?'color:var(--orange);font-weight:700':''}">${pz?fmtDur(pz):'—'}</td><td class="r ${bad?'warn':''}">${bad?'⚠️ '+fmtDur(gap)+'<div class="tag">≈ '+fmtMoney(amountCents(p,gap))+'</div>':'—'}</td></tr>`;});
+    html+='</tbody></table><div class="hint" style="margin-top:6px">« Jeu ouvert » = temps où la PS4 avait un jeu ouvert. « Pauses » = pauses demandées à la caisse pendant que le jeu restait ouvert (en orange si plus de 15 min dans la journée). « Non compté » = joué sans être payé ni mis en pause.</div>';
+  }
+  if(html!==lastCtrl){lastCtrl=html;$('ctrl').innerHTML=html;}
+}
+function renderJournal(){
+  const J=S.journal||[];const el=$('jrn');
+  if(!J.length){el.innerHTML='<div class="empty">Rien pour l\'instant.</div>';return;}
+  const bad=a=>/ANNUL|Alerte|Code refusé|arrêtée|Réglages/.test(a);
+  el.innerHTML=J.slice(0,60).map(j=>`<div class="jr ${bad(j.action)?'bad':''} ${j.by==='Auto'?'auto':''}">${fmtClock(j.ts)} · <span class="w">${esc(j.by||'?')}</span> · ${esc(j.poste)} · <b>${esc(j.action)}</b>${j.detail?' – '+esc(j.detail):''}</div>`).join('');
+}
+$('btnOp').onclick=()=>{
+  const names=(S.settings.employees||[]).concat(['Admin']);
+  const cur=S.me&&S.me.name;
+  openModal(`<h3>Qui est à la caisse ?</h3>${cur?'<p>Connecté sur cet appareil : <b>'+esc(cur)+'</b></p>':''}
+    <label>Nom</label><select id="opN">${names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select>
+    <label>Code</label><input id="opP" type="password" inputmode="numeric" autocomplete="off">
+    <p id="opM" style="color:var(--red);min-height:18px"></p>
+    <div class="row"><button class="b-ghost" id="opX">Fermer</button>${cur?'<button class="b-orange" id="opOut">Quitter la caisse</button>':''}<button class="b-green" id="opOk">Valider</button></div>`);
+  $('opX').onclick=closeModal;
+  if(cur)$('opOut').onclick=async()=>{await api('/api/logout',{});closeModal();refresh();};
+  $('opOk').onclick=async()=>{try{await api('/api/login',{name:$('opN').value,pin:$('opP').value});closeModal();refresh();}catch(e){$('opM').textContent=e.message;}};
+};
+$('btnSettings').onclick=()=>{
+  if(!S)return;
+  if(!S.settings.locked)return openSettings('');
+  openModal(`<h3>Réglages – réservé à l\'admin</h3><label>Code admin</label><input id="ownC" type="password" inputmode="numeric" autocomplete="off"><p id="ownM" style="color:var(--red);min-height:18px"></p><div class="row"><button class="b-ghost" id="ownX">Fermer</button><button class="b-green" id="ownOk">Ouvrir</button></div>`);
+  $('ownX').onclick=closeModal;
+  $('ownOk').onclick=async()=>{const c=$('ownC').value;try{await api('/api/check-owner',{code:c});openSettings(c);}catch(e){$('ownM').textContent=e.message;}};
+};
+function openSettings(ownerCode){
+  const st=S.settings;
+  let rows='';
+  S.postes.forEach(p=>{rows+=`<div class="pc" data-id="${p.id}">
+    <div class="g" style="grid-template-columns:1fr"><input class="nm" value="${esc(p.name)}"></div>
+    <div class="g2"><select class="ct"><option value="none">Console : aucune</option><option value="ps4">PS4 / PS4 Pro</option><option value="ps5">PS5</option><option value="simu">Console simulée</option></select><input class="cip" placeholder="IP de la console ex : 192.168.1.30" value="${esc(p.console.ip||'')}"></div>
+    <label style="display:flex;gap:8px;align-items:center;margin:6px 0 0;color:var(--txt)"><input type="checkbox" class="cau" style="width:auto" ${p.console.auto?'checked':''}> Chrono automatique quand un jeu est lancé (PS4)</label>
+    <div class="g2"><select class="pt"><option value="none">Prise : aucune</option><option value="shelly-measure">Prise : mesurer la PS5 (chrono auto)</option><option value="shelly">Prise : couper l'écran</option><option value="simu-measure">Prise de mesure simulée</option><option value="simu">Prise d'écran simulée</option></select><input class="ip" placeholder="IP de la prise ex : 192.168.1.54" value="${esc(p.plug.ip||'')}"></div></div>`;});
+  const emps=(st.employees||[]).map(n=>`<div class="emp"><input class="en" value="${esc(n)}"><input class="ep" type="password" inputmode="numeric" placeholder="code (inchangé)"><button class="b-ghost edel">✕</button></div>`).join('');
+  openModal(`<h3>Réglages</h3>
+    <div class="secbox"><b>🔒 Sécurité – compte admin et comptes employés</b>
+    <label>${st.locked?'Nouveau code admin (vide = garder l\'actuel)':'Tu es l\'ADMIN : choisis ton code admin (au moins 4 chiffres). Toi seul pourras créer les comptes et changer les réglages.'}</label><input id="sOwn" type="password" inputmode="numeric" autocomplete="off">
+    <label>Comptes employés (créés par l\'admin) : nom et code personnel, au moins 4 chiffres</label><div id="empL">${emps}</div>
+    <button class="b-ghost" id="empAdd" style="width:100%">+ Créer un compte employé</button>
+    <div class="hint">Chaque employé entre son code en arrivant : chaque encaissement, pause ou annulation est noté à son nom.</div></div>
+    <div class="secbox"><b>📱 Appareils autorisés</b>
+    <div class="hint">Seuls ces appareils (et le PC de la salle) peuvent ouvrir l'appli. Un nouvel appareil doit entrer le code admin une fois.</div>
+    <div id="devL">${(S.devices||[]).length?(S.devices||[]).map(d=>`<div class="emp" style="align-items:center"><div style="flex:1"><b>${esc(d.name||'?')}</b><div class="hint">vu ${d.last?fmtClock(d.last)+' le '+new Date(d.last).toLocaleDateString('fr-FR'):'—'}${d.ip?' · '+esc(d.ip):''}</div></div><button class="b-ghost drev" data-id="${esc(d.id)}">Retirer</button></div>`).join(''):'<div class="hint">Aucun téléphone autorisé pour l\'instant.</div>'}</div>
+    <div class="hint">L'admin est déconnecté tout seul après ${(S.me&&S.me.admin_idle_min)||10} min sans action. Après 5 codes faux, l'appareil est bloqué 5 min et tu reçois une alerte.</div></div>
+    <label>Monnaie</label><input id="sCur" value="${esc(st.currency)}">
+    ${tEditorHTML(S.tariffs,S.postes,st.currency,euros,esc)}
+    <div class="secbox"><b>🌙 Fermeture de la salle</b>
+    <label>Heure de fermeture (tous les chronos s'arrêtent, vide = désactivé)</label><input id="sCT" type="time" value="${esc(st.close_time||'')}">
+    <label>Alerte si une session dure plus de (heures, 0 = désactivé)</label><input id="sLA" type="number" min="0" max="24" value="${st.long_alert??4}"></div>
+    <label>Délai avant de couper l'écran quand le temps payé est fini (minutes)</label><input id="sGrace" type="number" min="0" max="30" value="${st.grace}">
+    <label>Délai sans jeu avant pause automatique (secondes)</label><input id="sGG" type="number" min="5" max="600" value="${st.game_grace||60}">
+    <label>Encaissement automatique après la fin du jeu (minutes, 0 = jamais)</label><input id="sAC" type="number" min="0" max="60" value="${st.auto_checkout!=null?st.auto_checkout:2}">
+    <div class="hint">Si le jeu est fermé et que personne n'a cliqué sur Encaisser, l'appli encaisse toute seule le montant calculé, avec une alerte.</div>
+    <label>Alerte si une pause dure plus de (minutes) avec le jeu ouvert</label><input id="sPA" type="number" min="2" max="120" value="${st.pause_alert||10}">
+    <label>PS5 avec prise de mesure : « en jeu » au-dessus de (watts)</label><input id="sWG" type="number" min="20" max="300" value="${st.watt_game||75}">
+    <label>… pendant au moins (secondes) avant de démarrer le chrono</label><input id="sWC" type="number" min="5" max="300" value="${st.watt_confirm||30}">
+    <div class="hint">Menu PS5 ≈ 45 W, jeu PS5 ≈ 150 à 220 W. Regarde les watts affichés sur la carte du poste pour régler. Le délai évite qu'un pic court (téléchargement, mise à jour) lance le chrono ; le temps compte quand même depuis le début du jeu.</div>
+    <label>Seuil « écran en marche » (watts)</label><input id="sThr" type="number" min="1" max="500" value="${st.threshold}">
+    <label>Nombre de postes</label><input id="sCount" type="number" min="1" max="40" value="${S.postes.length}">
+    <label>Postes : nom, console et prise (le prix se règle dans la grille tarifaire)</label>
+    ${rows}
+    <div class="hint">PS5 : choisis « Prise : mesurer la PS5 » et mets l'adresse IP de la prise (visible dans l'appli Shelly). La prise ne coupera jamais la PS5. « Simulée » : pour essayer sans matériel.</div>
+    <button class="b-blue" id="sDisc" style="width:100%;margin-top:10px">🔍 Chercher les consoles sur le réseau</button><div class="disc" id="discRes"></div>
+    <p id="sMsg" style="color:var(--red);min-height:18px;margin:10px 0 0"></p>
+    <div class="row" style="margin-top:6px"><button class="b-ghost" id="sCancel">Fermer</button><button class="b-green" id="sSave">Enregistrer</button></div>`);
+  tEditorBind(modal,S.tariffs,S.postes,euros,cents,fmtMoney,esc);
+  const bindDel=()=>modal.querySelectorAll('.edel').forEach(b=>b.onclick=()=>b.parentNode.remove());bindDel();
+  document.querySelectorAll('.drev').forEach(b=>b.onclick=async()=>{const nm=b.closest('.emp').querySelector('b').textContent;if(!confirm('Retirer « '+nm+' » ?'))return;try{await api('/api/device-revoke',{id:b.dataset.id,code:ownerCode});b.closest('.emp').remove();}catch(e){$('sMsg').textContent=e.message;}});
+  $('empAdd').onclick=()=>{$('empL').insertAdjacentHTML('beforeend','<div class="emp"><input class="en" placeholder="Nom"><input class="ep" type="password" inputmode="numeric" placeholder="code"><button class="b-ghost edel">✕</button></div>');bindDel();};
+  modal.querySelectorAll('.pc').forEach(div=>{const p=S.postes.find(x=>x.id==div.dataset.id);div.querySelector('.pt').value=p.plug.type;div.querySelector('.ct').value=p.console.type;});
+  $('sDisc').onclick=async()=>{
+    const el=$('discRes');el.textContent='Recherche en cours (3 s)…';
+    try{const d=await api('/api/discover');
+      if(!d.consoles.length){el.textContent='Aucune console trouvée. Vérifie qu\'elles sont allumées et sur la même box que le PC.';return;}
+      el.innerHTML='';d.consoles.forEach(c=>{const r=document.createElement('div');r.textContent=`${c.name||'?'} · ${c.type} · IP ${c.ip} · ${c.power==='on'?'allumée':'repos'}${c.app?' · '+c.app:''}`;el.appendChild(r);});
+    }catch(e){el.textContent='Erreur : '+e.message;}
+  };
+  $('sCancel').onclick=closeModal;
+  $('sSave').onclick=async()=>{
+    let tariffs;try{tariffs=tEditorRead(modal,S.tariffs,cents);}catch(e){$('sMsg').textContent=e.message;return;}
+    const body={tariffs,settings:{decimals:st.decimals,currency:$('sCur').value.trim()||'€',
+      grace:parseInt($('sGrace').value,10)||0,game_grace:parseInt($('sGG').value,10)||60,auto_checkout:Math.max(0,parseInt($('sAC').value,10)||0),pause_alert:parseInt($('sPA').value,10)||10,watt_game:parseInt($('sWG').value,10)||75,watt_confirm:parseInt($('sWC').value,10)||30,close_time:$('sCT').value||'',long_alert:Math.max(0,parseInt($('sLA').value,10)||0),threshold:parseInt($('sThr').value,10)||15},
+      count:parseInt($('sCount').value,10)||S.postes.length,postes:[],owner_code:ownerCode,new_owner_code:$('sOwn').value.trim(),
+      employees:[...modal.querySelectorAll('.emp')].map(r=>({name:r.querySelector('.en').value.trim(),pin:r.querySelector('.ep').value.trim()})).filter(e=>e.name)};
+    if(!st.locked&&!body.new_owner_code){$('sMsg').textContent='Choisis d\'abord ton code admin (en haut, section Sécurité).';$('sOwn').focus();return;}
+    modal.querySelectorAll('.pc').forEach(div=>{body.postes.push({id:parseInt(div.dataset.id,10),name:div.querySelector('.nm').value.trim(),
+      price:null,plugType:div.querySelector('.pt').value,plugIp:div.querySelector('.ip').value.trim(),consoleType:div.querySelector('.ct').value,consoleIp:div.querySelector('.cip').value.trim(),consoleAuto:div.querySelector('.cau').checked});});
+    try{await api('/api/settings',body);closeModal();}catch(e){$('sMsg').textContent=e.message;return;}
+    lastSig='';refresh();
+  };
+}
+$('btnDiag').onclick=async()=>{
+  openModal('<h3>Rapport de test</h3><p class="hint">Préparation (3 secondes)…</p>');
+  try{
+    const r=await fetch('/api/diagnostic',{headers:hdrs()});const txt=await r.text();
+    openModal(`<h3>Rapport de test</h3><p class="hint">Appuie sur « Copier », puis colle le texte dans la conversation avec Claude.</p><textarea id="dTxt" readonly style="width:100%;height:45vh;font:12px monospace;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px"></textarea><p id="dMsg" class="hint"></p><div class="row" style="margin-top:8px"><button class="b-ghost" id="dX">Fermer</button><button class="b-green" id="dC">📋 Copier</button></div>`);
+    $('dTxt').value=txt;$('dX').onclick=closeModal;
+    $('dC').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('dMsg').textContent='Copié ✓';}catch(e){$('dTxt').select();try{document.execCommand('copy');$('dMsg').textContent='Copié ✓';}catch(_){$('dMsg').textContent='Sélectionne le texte et copie-le à la main.';}}};
+  }catch(e){toast('Rapport impossible : '+e.message);}
+};
+$('btnReset').onclick=()=>{
+  if(!S)return;const total=S.history.reduce((t,h)=>t+h.amount,0);
+  openModal(`<h3>Fermeture de caisse</h3>
+    <div class="line"><span>Encaissé dans l'appli</span><b>${fmtMoney(total)}</b></div>
+    <label>Argent compté dans la caisse</label><input id="cnt" inputmode="decimal" placeholder="ex : ${euros(total)}">
+    <p id="cntM" class="hint">La journée sera rangée dans « Jours précédents » avec l'écart de caisse. Les postes en cours continuent.</p>
+    <div class="row"><button class="b-ghost" id="cntX">Annuler</button><button class="b-green" id="cntOk">Clôturer</button></div>`);
+  $('cnt').oninput=()=>{const c=cents($('cnt').value);$('cntM').textContent=c==null?'':('Écart : '+fmtMoney(c-total)+(c-total<0?' (il manque de l\'argent)':c-total>0?' (il y a plus)':' ✓'));};
+  $('cntX').onclick=closeModal;
+  $('cntOk').onclick=async()=>{const c=cents($('cnt').value);if(c==null){$('cntM').textContent='Entre le montant compté.';return;}try{await api('/api/close-day',{counted:c});closeModal();}catch(e){toast(e.message);}refresh();};
+};
+
+refresh();setInterval(refresh,2000);setInterval(tick,1000);
+</script>
+</body>
+</html>

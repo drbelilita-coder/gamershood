@@ -1,0 +1,84 @@
+name: Fabriquer Gamershood
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version
+        id: v
+        shell: bash
+        run: |
+          VER=$(grep -oP "^APP_VERSION = '\K[^']+" salle_ps.py)
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          if gh release view "$VER" >/dev/null 2>&1; then echo "exists=1" >> "$GITHUB_OUTPUT"; else echo "exists=0" >> "$GITHUB_OUTPUT"; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Programme (PyInstaller)
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip pyinstaller
+          pyinstaller --noconfirm --clean --windowed --name Gamershood --icon salle-ps.ico \
+            --add-data "index.html;." salle_ps.py
+
+      - name: Installateur (Inno Setup)
+        shell: pwsh
+        run: |
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) {
+            $p = "${env:ProgramFiles(x86)}\Inno Setup 6"
+            if (-not (Test-Path "$p\ISCC.exe")) { choco install innosetup -y --no-progress }
+            $env:PATH += ";$p"
+          }
+          iscc /DAppVersion=${{ steps.v.outputs.version }} installer\gamershood.iss
+          Get-Item installer\Output\Gamershood-Setup.exe | Format-List Name, Length
+
+      - name: Test sur Windows (installation, démarrage, mise à jour)
+        shell: pwsh
+        run: |
+          function Ping { try { (Invoke-RestMethod http://127.0.0.1:8080/api/ping -TimeoutSec 3).version } catch { $null } }
+          $setup = (Resolve-Path installer\Output\Gamershood-Setup.exe).Path
+          Start-Process $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/UPDATE=1' -Wait
+          $exe = "$env:LOCALAPPDATA\SallePS\app\Gamershood.exe"
+          if (-not (Test-Path $exe)) { throw "Gamershood.exe absent" }
+          $v = $null; for ($i=0; $i -lt 40 -and -not $v; $i++) { Start-Sleep 1; $v = Ping }
+          if ($v -ne '${{ steps.v.outputs.version }}') { throw "le logiciel ne répond pas ($v)" }
+          Write-Host "1re installation OK : $v"
+          if (-not (Test-Path "$env:LOCALAPPDATA\SallePS\salle_data.json")) { throw "données non créées" }
+          $html = Invoke-WebRequest http://127.0.0.1:8080/ -UseBasicParsing
+          if ($html.StatusCode -ne 200 -or $html.Content.Length -lt 50000) { throw "page index.html absente" }
+          # réinstallation par-dessus pendant que le logiciel tourne (comme une mise à jour)
+          Start-Process $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/UPDATE=1' -Wait
+          $v = $null; for ($i=0; $i -lt 40 -and -not $v; $i++) { Start-Sleep 1; $v = Ping }
+          if (-not $v) { throw "le logiciel ne redémarre pas après mise à jour" }
+          Write-Host "Mise à jour par-dessus OK : $v"
+          Get-ChildItem "$env:LOCALAPPDATA\SallePS" | Format-Table Name, Length
+          $log = "$env:LOCALAPPDATA\SallePS\salle_log.txt"
+          if (Test-Path $log) { Get-Content $log -Tail 30 }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gamershood-Setup-${{ steps.v.outputs.version }}
+          path: installer/Output/Gamershood-Setup.exe
+
+      - name: Publier la version (mise à jour automatique des PC)
+        if: steps.v.outputs.exists == '0' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.v.outputs.version }}" installer/Output/Gamershood-Setup.exe \
+            --title "Gamershood ${{ steps.v.outputs.version }}" --notes "Version ${{ steps.v.outputs.version }}"

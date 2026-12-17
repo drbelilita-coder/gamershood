@@ -1,0 +1,184 @@
+GAMERSHOOD - INSTALLATION
+=========================
+
+INSTALLER LE LOGICIEL (une seule fois)
+   1. Double-clic sur « Gamershood-Setup.exe ». Python n'est plus nécessaire.
+   2. Si Windows affiche « Windows a protégé votre ordinateur » : clique sur
+      « Informations complémentaires », puis « Exécuter quand même ».
+   3. C'est tout : une icône « Gamershood » apparaît sur le bureau, et le logiciel
+      s'ouvre dans sa propre fenêtre.
+   - Si Windows demande l'accès au réseau (pare-feu) : « Autoriser », sinon les
+     téléphones de la salle ne pourront pas ouvrir l'appli.
+   - Il démarre tout seul quand Windows s'allume.
+   - Fermer la fenêtre N'ARRÊTE PAS les chronos : le logiciel continue en arrière-plan.
+     Pour rouvrir la fenêtre : double-clic sur l'icône du bureau.
+   - Les réglages, comptes et l'historique de l'ancienne version sont repris tout seuls.
+   - Données : %LOCALAPPDATA%\SallePS (salle_data.json, cloud.json, salle_log.txt).
+     Le programme lui-même est dans %LOCALAPPDATA%\SallePS\app.
+
+MISES À JOUR AUTOMATIQUES
+   - Le logiciel vérifie toutes les heures s'il existe une nouvelle version.
+   - Il la télécharge, puis l'installe SEULEMENT quand aucun chrono ne tourne
+     (aucun poste « en cours » ni « en attente du jeu »). Ça prend environ 10 secondes,
+     et les données ne sont jamais touchées.
+   - Le journal indique « Mise à jour 2026-12-17u → ... » puis « Appli démarrée ».
+   - Plus besoin d'envoyer de zip.
+
+SUIVI À DISTANCE (cloud.json)
+   - Le fichier cloud.json de l'ancienne version est gardé. Sur un NOUVEAU PC, copie
+     cloud.json dans %LOCALAPPDATA%\SallePS puis redémarre le logiciel.
+   - NE DONNE PAS le fichier cloud.json à quelqu'un d'autre.
+
+GRILLE TARIFAIRE (⚙️ Réglages > "Grille tarifaire", ou depuis la page de suivi à distance)
+   - Un prix par TYPE de poste (PS4, PS4 Pro, PS5...), et le type de chaque poste.
+   - Mode "par tranche" (ex : 15 min, avec règle de dépassement) ou "à la minute"
+     (prix exact, arrondi à 1, 5, 10 ou 50 DA, minimum facturé réglable).
+   - Minutes offertes par jeu (ex : eFootball 3 min pour choisir les équipes) : l'argent
+     commence à compter après. Réglé par l'admin. Jeux reconnus automatiquement sur PS4.
+   - Toi et ton frère pouvez changer les tarifs de loin : ils arrivent sur le PC en 10 à 20 s.
+
+ANCIENS TARIFS (repris automatiquement dans la grille)
+   - PS4 - 1 à PS4 - 5     : 50 DA les 15 min
+   - PS4 Pro - 1 et 2       : 60 DA les 15 min
+   - PS5 - 1 et 2           : 80 DA les 15 min
+   - RÈGLE DU DÉPASSEMENT (réglable par l'admin dans ⚙️ Réglages) :
+     si le joueur dépasse sa tranche de 15 min de 5 min au maximum (prolongation...),
+     il paie +20 DA au lieu d'un quart d'heure entier.
+     Exemple PS4 : 15 min = 50 DA · 17 min = 70 DA · 21 min = 100 DA · 33 min = 120 DA.
+   - REMISES : l'employé ne peut PAS changer le montant. Seul l'admin le peut
+     (et c'est noté dans le journal avec une alerte).
+   - Chaque carte affiche ce que le poste a gagné aujourd'hui.
+
+CHRONO AUTOMATIQUE QUAND LE JOUEUR LANCE UN JEU (PS4 et PS4 Pro)
+   L'appli demande à chaque PS4, toutes les 3 secondes, quel jeu tourne
+   (par le réseau local, sans compte PSN : ça marche avec n'importe quel compte,
+   même si 2 consoles utilisent le même compte, et pour les jeux en local).
+   - Tu appuies sur Libre / 30 min / 1 h / 2 h : le poste passe "En attente du jeu"
+     (0 DA). Le chrono démarre tout seul quand le jeu se lance.
+   - Si quelqu'un lance un jeu sans que tu aies préparé le poste, le chrono démarre
+     quand même et tu reçois une alerte.
+   - Si le joueur quitte le jeu (retour au menu) pendant plus d'1 minute, le chrono
+     se met en pause : "Plus en jeu · à encaisser". Le temps passé dans le menu
+     n'est pas compté. S'il relance un jeu, NOUVELLE partie à partir de 0
+     (la partie d'avant reste « à encaisser »).
+   - Le bouton "Démarrer maintenant" reste disponible si tu veux compter tout de suite.
+   - PS5 : la PS5 ne dit pas quel jeu tourne. Solution : une prise "Shelly Plug S Gen3"
+     par PS5, qui MESURE la consommation (menu ≈ 45 W, jeu ≈ 150 à 220 W).
+     Branche la PS5 sur la prise, connecte la prise au Wi-Fi (appli Shelly), puis dans
+     ⚙️ Réglages > poste PS5 > "Prise : mesurer la PS5 (chrono auto)" + IP de la prise.
+     Le chrono démarre tout seul quand la consommation reste au-dessus de 75 W
+     pendant 30 secondes (un pic court, comme une mise à jour, ne lance rien).
+     Le temps est compté depuis le début du jeu. Les deux valeurs se règlent dans
+     ⚙️ Réglages : regarde les watts affichés sur la carte du poste au menu et en jeu.
+     La prise de mesure ne coupe JAMAIS le courant de la PS5.
+     Sans prise, le chrono des PS5 reste manuel.
+
+   RÉGLAGE (une fois par console) :
+   1. Les PS4 et le PC doivent être branchés sur la même box / le même réseau.
+   2. Trouve l'adresse IP de chaque PS4 :
+      PS4 > Paramètres > Réseau > Afficher l'état de la connexion > "Adresse IP".
+      (Ou dans l'appli : Réglages > "Chercher les consoles sur le réseau".)
+   3. Réserve cette adresse dans ta box pour qu'elle ne change pas
+      (ou mets une IP fixe dans les paramètres réseau de la PS4).
+   4. Astuce : renomme chaque PS4 (Paramètres > Système > Nom du système)
+      en "PS4-1", "PS4-2"... pour les reconnaître dans la recherche.
+   5. Dans l'appli : ⚙️ Réglages > pour chaque poste, choisis "PS4 / PS4 Pro",
+      tape l'adresse IP, laisse la case "Chrono automatique" cochée. Enregistre.
+   6. La carte du poste affiche alors "Allumée · dans le menu" ou "En jeu : FIFA...".
+      Si elle affiche "Console introuvable" : vérifie l'IP, que la console est allumée,
+      et accepte le pare-feu Windows pour Gamershood (réseaux privés).
+
+   POUR ESSAYER SANS RIEN RÉGLER : choisis "Console simulée" pour un poste,
+   puis utilise le bouton "Simuler : lancer / quitter un jeu" sur sa carte.
+
+OPTION PLUS TARD : PRISES CONNECTÉES (pas obligatoire)
+   Une prise Shelly Plug S Gen3 sur l'écran d'un poste permet de couper l'écran
+   quand le temps est fini. Réglage dans ⚙️ Réglages > "Prise Shelly" + son IP.
+
+SURVEILLER LA SALLE DE LOIN (depuis chez toi, en 4G ou sur un autre Wi-Fi)
+   C'est déjà réglé : rien à installer en plus.
+   - Toutes les 10 secondes, le PC de la salle envoie l'état des postes vers ta base
+     Supabase "salle-ps" (fichier cloud.json, à garder dans ce dossier).
+   - Toi, tu ouvres la page "Salle PlayStation – Suivi à distance" dans l'appli Claude
+     sur ton téléphone (le lien t'a été donné dans la conversation).
+     La première fois, Claude te demande d'autoriser la page à lire Supabase : accepte.
+   - Seul ton compte (celui qui a Supabase) peut voir ces données. Ton frère utilise
+     l'appli normale dans la salle.
+   - En haut de l'appli de la salle, la case "À distance" indique "✓ envoyé" quand tout
+     marche, ou "⚠️ pas d'Internet".
+   - NE DONNE PAS le fichier cloud.json à quelqu'un d'autre.
+
+SÉCURITÉ ET CONTRÔLE ANTI-TRICHE
+   NOUVEAU (version 2026-12-17s) :
+   - APPAREILS AUTORISÉS : un téléphone ou un autre PC ne peut ouvrir l'appli que si
+     l'admin l'a autorisé UNE fois avec son code (nom de l'appareil + code admin).
+     Liste et bouton « Retirer » dans ⚙️ Réglages > Appareils autorisés.
+   - CONNEXION PAR APPAREIL : chacun se connecte avec 👤 sur SON appareil. Se connecter
+     sur un téléphone ne connecte pas le PC (et inversement).
+   - L'admin est déconnecté tout seul après 10 min sans action.
+   - 5 codes faux de suite : l'appareil est bloqué 5 min + alerte.
+   - Les codes sont enregistrés de façon chiffrée renforcée.
+   - Accès refusé à tout ce qui ne vient pas du réseau local de la salle.
+   - JOURNAL SÉCURISÉ : chaque encaissement, annulation, connexion, code faux, alerte,
+     démarrage/arrêt du logiciel est envoyé sur Supabase, où personne ne peut le modifier
+     ni l'effacer. Si un encaissement disparaît de l'historique du PC, la page de suivi
+     affiche une alerte rouge.
+   - CHANGEMENT D'HEURE : si l'heure de Windows est avancée ou reculée, alerte, et les
+     chronos sont corrigés (seul le temps réel compte).
+   - Après un redémarrage du logiciel, il faut se reconnecter (👤).
+
+   1. Le premier jour, ouvre ⚙️ Réglages et remplis la partie "Sécurité" :
+      - ton CODE ADMIN : tu es l'admin. Toi seul peux ouvrir les réglages (prix,
+        consoles...) et CRÉER / MODIFIER / SUPPRIMER les comptes employés ;
+      - les COMPTES EMPLOYÉS (ex : ton frère), chacun avec son code personnel.
+   2. Ensuite, pour démarrer, encaisser ou annuler, quelqu'un doit être "à la caisse" :
+      bouton 👤 en haut > choisir son nom > entrer son code.
+      Si ton frère laisse quelqu'un d'autre à sa place, ce remplaçant doit avoir
+      son propre code... ou tout est noté au nom de ton frère.
+   3. Ce que l'appli surveille et note (tu le vois de loin) :
+      - JOURNAL : qui a fait quoi et à quelle heure (démarré, pause, encaissé,
+        annulé, code refusé, réglages modifiés, appli arrêtée...).
+      - PAUSE : si le joueur veut faire une pause au milieu du jeu, il le demande à
+        la caisse, qui appuie sur ⏸ Pause : le chrono s'arrête, puis ▶ Reprendre.
+        (La PS4 ne dit pas quand un jeu est en pause, donc ça ne peut pas être
+        automatique.) Si une pause dure plus de 10 min avec le jeu ouvert, alerte.
+        Le délai se change dans ⚙️ Réglages.
+      - CONTRÔLE PS4 : pour chaque PS4 : temps où un jeu était ouvert / temps payé /
+        temps en pause. Ce qui reste = joué sans payer, en rouge
+        ("⚠️ 35 min non comptées ≈ 150 DA"). Les pauses de la journée sont en
+        orange si elles dépassent 15 min au total.
+      - ALERTES : pause trop longue avec le jeu ouvert, partie terminée mais pas encaissée
+        depuis 10 min, remise, annulation, jeu lancé sans passer par la caisse,
+        appli fermée (avec la durée).
+      - FERMETURE DE CAISSE : le soir, "Clôturer la journée" demande l'argent compté
+        dans la caisse. L'écart (ex : "-750 DA, il manque de l'argent") est enregistré
+        et visible dans "Jours précédents".
+   Limites : les PS5 ne disent pas si on joue (pas de contrôle "jeu vu" pour elles),
+   et si quelqu'un débranche le PC ou coupe Internet, tu le vois ("le PC n'envoie plus"
+   / "appli arrêtée") mais l'appli ne peut pas savoir ce qui s'est passé pendant ce temps.
+
+FIN D'UNE PARTIE SUR PS4 (important)
+   - Sur PS4, revenir au menu avec le bouton PS NE FERME PAS le jeu : la console dit
+     toujours "jeu ouvert", donc le chrono continue tant qu'on n'encaisse pas.
+   - Pour fermer vraiment : bouton PS > sur le jeu, bouton OPTIONS > "Fermer l'application".
+     Le chrono se met alors en pause tout seul après 1 min.
+   - Si un jeu est relancé ensuite (nouveau joueur ou pas), le chrono REPART DE 0.
+     La partie d'avant n'est pas perdue : elle s'affiche en orange sur le poste
+     « Partie d'avant à encaisser : … DA » avec un bouton pour l'encaisser.
+     Une partie jamais encaissée est notée « annulée » à la fermeture de caisse (alerte).
+   - Si on encaisse alors que le jeu est encore ouvert : le chrono NE redémarre PLUS
+     tout seul. Si un NOUVEAU client joue (même jeu), appuie sur "▶ Démarrer" : il part de 0.
+     Si le jeu reste ouvert 10 min après l'encaissement, alerte (puis toutes les 30 min).
+
+FERMETURE DE LA SALLE (⚙️ Réglages > "Fermeture de la salle")
+   - Heure de fermeture : à cette heure, tous les chronos encore en cours s'arrêtent
+     tout seuls, avec une alerte. Exemple : 02:00.
+   - Alerte "session très longue" après 4 h (réglable).
+   - Si le PC ou l'appli est éteint alors que des postes tournent, le temps pendant
+     lequel l'appli était fermée n'est PAS compté : au redémarrage, les postes sont mis
+     en pause à l'heure de fermeture de l'appli, avec une alerte.
+   - Le soir : quitte les jeux (ou mets les PS4 en mode repos) avant de partir.
+
+BON À SAVOIR
+   - Si le PC redémarre, les chronos reprennent où ils en étaient.
+   - Le téléphone doit être sur le même Wi-Fi que le PC.

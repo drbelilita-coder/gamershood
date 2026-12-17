@@ -1,0 +1,8 @@
+cloud.json
+salle_data*.json
+salle_log*.txt
+__pycache__/
+build/
+dist/
+installer/Output/
+*.spec
