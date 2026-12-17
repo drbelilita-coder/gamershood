@@ -59,7 +59,7 @@ OFFLINE_SINCE = {}
 CLOSED_SINCE = {}
 UNPAID_ALERT_MS = 600000         # partie finie mais pas encaissée
 APP_GAP_ALERT_MS = 180000        # appli arrêtée plus de 3 min
-APP_VERSION = '2026-12-17v'
+APP_VERSION = '2026-12-17w'
 LASTRAW = {}    # ip -> dernière réponse brute d'une console (pour le rapport de test)
 ERRORS = collections.deque(maxlen=30)
 CLOUD_FILE = os.path.join(BASE, 'cloud.json')
