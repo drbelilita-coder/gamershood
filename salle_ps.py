@@ -59,7 +59,7 @@ OFFLINE_SINCE = {}
 CLOSED_SINCE = {}
 UNPAID_ALERT_MS = 600000         # partie finie mais pas encaissée
 APP_GAP_ALERT_MS = 180000        # appli arrêtée plus de 3 min
-APP_VERSION = '2026-12-17u'
+APP_VERSION = '2026-12-17v'
 LASTRAW = {}    # ip -> dernière réponse brute d'une console (pour le rapport de test)
 ERRORS = collections.deque(maxlen=30)
 CLOUD_FILE = os.path.join(BASE, 'cloud.json')
@@ -217,7 +217,8 @@ def defaults():
                       'grace': 2, 'threshold': 15, 'game_grace': 60, 'auto_checkout': 2,
                       'owner_hash': '', 'employees': [], 'pause_alert': 10,
                       'overflow_max': 5, 'overflow_fee': 2000, 'watt_game': 75,
-                      'watt_confirm': 30, 'close_time': '', 'long_alert': 4},
+                      'watt_confirm': 30, 'close_time': '', 'long_alert': 4,
+                      'brand_name': '', 'brand_logo': ''},
          'postes': postes, 'history': [], 'alerts': [], 'days': [], 'version': 1,
          'journal': [], 'detected': {}, 'paused_seen': {}, 'operator': {'name': '', 'since': 0}, 'last_seen': 0,
          'devices': {}, 'outbox': []}
@@ -593,7 +594,9 @@ def needs_operator():
 
 
 def public_settings():
-    st = {k: v for k, v in STATE['settings'].items() if k not in ('owner_hash', 'employees')}
+    st = {k: v for k, v in STATE['settings'].items() if k not in ('owner_hash', 'employees', 'brand_logo')}
+    logo = STATE['settings'].get('brand_logo') or ''
+    st['brand_logo_v'] = hashlib.sha1(logo.encode('ascii', 'ignore')).hexdigest()[:10] if logo else ''
     st['locked'] = bool(STATE['settings'].get('owner_hash'))
     st['employees'] = [e['name'] for e in STATE['settings'].get('employees', [])]
     return st
@@ -1288,6 +1291,17 @@ def do_settings(body):
                 return 'Donne un code à %s.' % name
             emps.append({'name': name, 'pin_hash': h})
         st['employees'] = emps
+    if isinstance(body.get('brand'), dict):   # personnalisation : nom et logo de la salle (version vendue)
+        b = body['brand']
+        st['brand_name'] = re.sub(r'\s+', ' ', str(b.get('name') or '')).strip()[:40]
+        logo = str(b.get('logo') or '')
+        if logo == '__keep__':
+            logo = st.get('brand_logo') or ''
+        if logo and not re.match(r'^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$', logo):
+            return 'Logo refusé : choisis une image PNG, JPG ou WEBP.'
+        if len(logo) > 400000:
+            return 'Logo trop lourd : choisis une image plus petite.'
+        st['brand_logo'] = logo
     if s.get('decimals') in (0, 2):
         st['decimals'] = s['decimals']
     for k in ('price', 'grace', 'threshold', 'game_grace', 'pause_alert', 'overflow_max', 'overflow_fee', 'watt_game', 'watt_confirm', 'auto_checkout'):
@@ -1699,8 +1713,15 @@ class H(BaseHTTPRequestHandler):
         return True
 
     def do_GET(self):
-        if not self.gate(public=('/', '/index.html', '/api/ping')):
+        if not self.gate(public=('/', '/index.html', '/api/ping', '/api/logo')):
             return
+        if self.path.startswith('/api/logo'):
+            import base64
+            logo = STATE['settings'].get('brand_logo') or ''
+            m = re.match(r'^data:(image/[a-z]+);base64,(.*)$', logo)
+            if not m:
+                return self.send(404, {'error': 'pas de logo'})
+            return self.send(200, base64.b64decode(m.group(2)), m.group(1))
         if self.path in ('/', '/index.html'):
             with open(HTML, 'rb') as f:
                 return self.send(200, f.read(), 'text/html; charset=utf-8')
